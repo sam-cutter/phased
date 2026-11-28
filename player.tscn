@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://day16fdri82v8"]
+
+[ext_resource type="Script" uid="uid://b4tm2av7qn6tc" path="res://Player.cs" id="1_4flbx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aqe1g"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_aqe1g"]
+
+[node name="Player" type="CharacterBody3D" unique_id=418453552 node_paths=PackedStringArray("_camera")]
+script = ExtResource("1_4flbx")
+_camera = NodePath("Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=356131173]
+shape = SubResource("CapsuleShape3D_aqe1g")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=10616055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=280430188]
+mesh = SubResource("CapsuleMesh_aqe1g")
