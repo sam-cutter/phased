@@ -11,15 +11,18 @@ public partial class Player : CharacterBody3D
 
 	[Export] private Camera3D _camera;
 
+	[Export] private Node3D _torch;
+	[Export] private float _torchAimDistance = 10f;
+
 	public void ResetForRespawn(Vector3 position, float yaw)
 	{
 		Velocity = Vector3.Zero;
-		Position = position;
-		Rotation = new(0, yaw, 0);
+		GlobalPosition = position;
+		GlobalRotation = new(0, yaw, 0);
 		_camera.Rotation = new(0, 0, 0);
 	}
 
-	public PlayerSnapshot TakeSnapshot() => new(Position, Rotation.Y, _camera.Rotation.X);
+	public PlayerSnapshot TakeSnapshot() => new(GlobalPosition, GlobalRotation.Y, _camera.Rotation.X, _torch.GlobalTransform.Basis.GetRotationQuaternion());
 
 	public override void _PhysicsProcess(double delta)
 	{
@@ -27,7 +30,7 @@ public partial class Player : CharacterBody3D
 		Vector3 direction = new(input.X, 0, input.Y);
 
 		// The velocity we would move at if the key presses translated directly into velocity changes
-		Vector3 targetVelocity = Transform.Basis * direction * _speed;
+		Vector3 targetVelocity = GlobalTransform.Basis * direction * _speed;
 
 		float rate = input.Length() == 0 ? _deceleration : _acceleration;
 
@@ -35,6 +38,8 @@ public partial class Player : CharacterBody3D
 		Velocity = Velocity.MoveToward(targetVelocity, rate * (float)delta);
 
 		MoveAndSlide();
+
+		_torch.LookAt(_camera.GlobalPosition - _camera.GlobalTransform.Basis.Z * _torchAimDistance);
 	}
 
 	public override void _Input(InputEvent @event)
@@ -71,7 +76,7 @@ public partial class Player : CharacterBody3D
 	}
 }
 
-public readonly struct PlayerSnapshot(Vector3 position, float yaw, float pitch)
+public readonly struct PlayerSnapshot(Vector3 position, float yaw, float pitch, Quaternion torchRotation)
 {
 	// The position of the player
 	public readonly Vector3 Position = position;
@@ -81,4 +86,6 @@ public readonly struct PlayerSnapshot(Vector3 position, float yaw, float pitch)
 
 	// The pitch of the camera
 	public readonly float Pitch = pitch;
+
+	public readonly Quaternion TorchRotation = torchRotation;
 }

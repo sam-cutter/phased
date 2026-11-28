@@ -22,8 +22,8 @@ public partial class LoopManager : Node
 	{
 	}
 
-    public override void _PhysicsProcess(double delta)
-    {
-        _currentRun.Add(_player.TakeSnapshot());
-    }
+	public override void _PhysicsProcess(double delta)
+	{
+		_currentRun.Add(_player.TakeSnapshot());
+	}
 }
