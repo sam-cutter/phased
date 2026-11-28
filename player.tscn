@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://day16fdri82v8"]
 
 [ext_resource type="Script" uid="uid://b4tm2av7qn6tc" path="res://Player.cs" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://bvvn5t8hcvbxx" path="res://torch.tscn" id="2_onrkg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aqe1g"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_aqe1g"]
 
-[node name="Player" type="CharacterBody3D" unique_id=418453552 node_paths=PackedStringArray("_camera")]
+[node name="Player" type="CharacterBody3D" unique_id=418453552 node_paths=PackedStringArray("_camera", "_torch")]
 script = ExtResource("1_4flbx")
 _camera = NodePath("Camera3D")
+_torch = NodePath("Torch")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=356131173]
 shape = SubResource("CapsuleShape3D_aqe1g")
@@ -18,3 +20,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=280430188]
 mesh = SubResource("CapsuleMesh_aqe1g")
+
+[node name="Torch" parent="." unique_id=1263560213 instance=ExtResource("2_onrkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
