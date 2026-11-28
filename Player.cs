@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 
 public partial class Player : CharacterBody3D
@@ -11,18 +12,28 @@ public partial class Player : CharacterBody3D
 
 	[Export] private Camera3D _camera;
 
+	// Publicly accessible, will be read by the loop manager, can't be written to
+	public IReadOnlyList<PlayerSnapshot> History => _history;
+
+	// Internally managed history, can be written to
+	private readonly List<PlayerSnapshot> _history = [];
+
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 input = Input.GetVector("move_left", "move_right", "move_forward", "move_back");
 		Vector3 direction = new(input.X, 0, input.Y);
 
+		// The velocity we would move at if the key presses translated directly into velocity changes
 		Vector3 targetVelocity = Transform.Basis * direction * _speed;
 
 		float rate = input.Length() == 0 ? _deceleration : _acceleration;
 
+		// Approach that target velocity at a rate (acceleration rate if keys are being pressed, deceleration rate if keys are not being pressed)
 		Velocity = Velocity.MoveToward(targetVelocity, rate * (float)delta);
 
 		MoveAndSlide();
+
+		_history.Add(new PlayerSnapshot(Position, Rotation.Y, _camera.Rotation.X));
 	}
 
 	public override void _Input(InputEvent @event)
@@ -57,4 +68,16 @@ public partial class Player : CharacterBody3D
 	{
 		Input.MouseMode = Input.MouseModeEnum.Captured;
 	}
+}
+
+public readonly struct PlayerSnapshot(Vector3 position, float yaw, float pitch)
+{
+	// The position of the player
+	public readonly Vector3 Position = position;
+
+	// The yaw of the player body
+	public readonly float Yaw = yaw;
+
+	// The pitch of the camera
+	public readonly float Pitch = pitch;
 }
