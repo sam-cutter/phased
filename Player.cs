@@ -3,6 +3,8 @@ using Godot;
 public partial class Player : CharacterBody3D
 {
 	[Export] private float _speed = 5.0f;
+	[Export] private float _acceleration = 40f;
+	[Export] private float _deceleration = 30f;
 
 	[Export] private float _horizontalSensitivity = 0.003f;
 	[Export] private float _verticalSensitivity = 0.003f;
@@ -13,7 +15,13 @@ public partial class Player : CharacterBody3D
 	{
 		Vector2 input = Input.GetVector("move_left", "move_right", "move_forward", "move_back");
 		Vector3 direction = new(input.X, 0, input.Y);
-		Velocity = Transform.Basis * direction * _speed;
+
+		Vector3 targetVelocity = Transform.Basis * direction * _speed;
+
+		float rate = input.Length() == 0 ? _deceleration : _acceleration;
+
+		Velocity = Velocity.MoveToward(targetVelocity, rate * (float)delta);
+
 		MoveAndSlide();
 	}
 
