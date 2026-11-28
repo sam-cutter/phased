@@ -15,5 +15,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1964253644]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
 
-[node name="LoopManager" type="Node" parent="." unique_id=1079076987]
+[node name="LoopManager" type="Node" parent="." unique_id=1079076987 node_paths=PackedStringArray("_player")]
 script = ExtResource("2_ldggn")
+_player = NodePath("../Player")

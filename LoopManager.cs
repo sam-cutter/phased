@@ -1,29 +1,45 @@
 using Godot;
 using System.Collections.Generic;
 
-// TODO: when the loop starts, `_player.ResetForRespawn()` is called
-// TODO: when the loop finishes, `currentRun` is moved into `_finishedRuns`
-
 public partial class LoopManager : Node
 {
+	private const double _loopDurationSeconds = 5; // set to 5 for testing
+	private static readonly Vector3 _startSpawn = new(0, 0, 0);
+	private static readonly Vector3 _roomBSpawn = new(-25, 0, 40);
+
 	[Export] private Player _player;
 
-	private List<List<PlayerSnapshot>> _finishedRuns;
+	private readonly List<List<PlayerSnapshot>> _finishedRuns = new();
 
 	private List<PlayerSnapshot> _currentRun;
+	private double _elapsedSeconds;
+	private float _spawnYaw;
+
+	// Saves the completed run and starts a new snapshot list for the next loop.
+	public void FinishLoop()
+	{
+		_finishedRuns.Add(_currentRun);
+		_currentRun = new List<PlayerSnapshot>();
+		_elapsedSeconds = 0;
+		_player.ResetForRespawn(_roomBSpawn, _spawnYaw);
+	}
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		_currentRun = new List<PlayerSnapshot>();
+		_spawnYaw = _player.Rotation.Y;
+		_player.ResetForRespawn(_startSpawn, _spawnYaw);
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+	// Called every frame. 'delta' is the elapsed time in seconds since the previous frame.
+	public override void _PhysicsProcess(double delta)
 	{
+		_currentRun.Add(_player.TakeSnapshot());
+		_elapsedSeconds += delta;
+		if (_elapsedSeconds >= _loopDurationSeconds)
+		{
+			FinishLoop();
+		}
 	}
-
-    public override void _PhysicsProcess(double delta)
-    {
-        _currentRun.Add(_player.TakeSnapshot());
-    }
 }
