@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Godot;
 
 public partial class Player : CharacterBody3D
@@ -12,11 +11,15 @@ public partial class Player : CharacterBody3D
 
 	[Export] private Camera3D _camera;
 
-	// Publicly accessible, will be read by the loop manager, can't be written to
-	public IReadOnlyList<PlayerSnapshot> History => _history;
+	public void ResetForRespawn(Vector3 position, float yaw)
+	{
+		Velocity = Vector3.Zero;
+		Position = position;
+		Rotation = new(0, yaw, 0);
+		_camera.Rotation = new(0, 0, 0);
+	}
 
-	// Internally managed history, can be written to
-	private readonly List<PlayerSnapshot> _history = [];
+	public PlayerSnapshot TakeSnapshot() => new(Position, Rotation.Y, _camera.Rotation.X);
 
 	public override void _PhysicsProcess(double delta)
 	{
@@ -32,8 +35,6 @@ public partial class Player : CharacterBody3D
 		Velocity = Velocity.MoveToward(targetVelocity, rate * (float)delta);
 
 		MoveAndSlide();
-
-		_history.Add(new PlayerSnapshot(Position, Rotation.Y, _camera.Rotation.X));
 	}
 
 	public override void _Input(InputEvent @event)
