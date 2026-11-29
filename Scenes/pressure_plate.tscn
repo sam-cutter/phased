@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cllpomd4vtjqt"]
 
-[ext_resource type="Script" uid="uid://daj8hktmcafp0" path="res://Scripts/PressurePlate.cs" id="1_6dsqy"]
+[ext_resource type="Script" uid="uid://ddc7skq1p2h2c" path="res://Scripts/PressurePlate.cs" id="1_6dsqy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wahxq"]
 size = Vector3(2, 2, 2)
