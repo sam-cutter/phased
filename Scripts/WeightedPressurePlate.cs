@@ -22,11 +22,11 @@ public partial class WeightedPressurePlate : Area3D
 		{
 			_restY = PlateMesh.Position.Y;
 			_material = new StandardMaterial3D
-			{ 
+			{
 				AlbedoColor = ReleasedColor,
 				EmissionEnabled = true,
 				Emission = ReleasedColor,
-				EmissionEnergyMultiplier = 1.5f 
+				EmissionEnergyMultiplier = 1.5f
 			};
 			PlateMesh.MaterialOverride = _material;
 		}
@@ -40,7 +40,7 @@ public partial class WeightedPressurePlate : Area3D
 		if (_bodiesOnPlate > 0)
 		{
 			_durationRemaining = Duration;
-			GetNode<Label3D>("Label3D").Text = Duration.ToString();	
+			GetNode<Label3D>("Label3D").Text = Duration.ToString();
 		}
 		else
 		{

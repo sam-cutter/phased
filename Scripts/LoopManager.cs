@@ -3,8 +3,9 @@ using System.Collections.Generic;
 
 public partial class LoopManager : Node
 {
+	private const int _maxLoops = 3;
 	private static readonly Vector3 _startSpawn = new(0, 0, 0);
-	
+
 	[Export] private double _loopDurationSeconds = 15;
 	[Export] private Vector3 _roomBSpawn = new(-15, 0, 20);
 	[Export] private Player _player;

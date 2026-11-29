@@ -9,8 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://dsqf68firrjlb" path="res://Scenes/centred_overlay.tscn" id="6_vn460"]
 [ext_resource type="PackedScene" uid="uid://srdm1tko4ubm" path="res://Scenes/loop_manager.tscn" id="7_r8hce"]
 [ext_resource type="PackedScene" uid="uid://c2o12d5bbcyf3" path="res://Scenes/ghost.tscn" id="8_ca0bt"]
+[ext_resource type="Script" uid="uid://dtr5g8h1dx3vf" path="res://Scripts/Level.cs" id="9_level"]
+[ext_resource type="PackedScene" uid="uid://c7x8mvvla5jgp" path="res://Scenes/pause_screen.tscn" id="10_pause"]
 
 [node name="Level2" type="Node3D" unique_id=907911428]
+script = ExtResource("9_level")
 
 [node name="Player" parent="." unique_id=418453552 instance=ExtResource("1_mhlpv")]
 
@@ -227,7 +230,8 @@ size = Vector3(2.8, 2.8, 0.2)
 material = ExtResource("2_ng020")
 script = ExtResource("5_mmf1u")
 
-[node name="Goal" parent="RoomE" unique_id=532747792 instance=ExtResource("4_mtqcm")]
+[node name="Goal" parent="RoomE" unique_id=532747792 node_paths=PackedStringArray("Overlay") instance=ExtResource("4_mtqcm")]
+Overlay = NodePath("../../CanvasLayer")
 
 [node name="CanvasLayer" parent="." unique_id=607212544 instance=ExtResource("6_vn460")]
 label = "DESYNC SUCCESSFUL"
@@ -237,3 +241,5 @@ _loopDurationSeconds = 30.0
 _roomBSpawn = Vector3(-20, 0, 0)
 _player = NodePath("../Player")
 _ghostScene = ExtResource("8_ca0bt")
+
+[node name="PauseScreen" parent="." instance=ExtResource("10_pause")]
