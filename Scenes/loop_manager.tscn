@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://srdm1tko4ubm"]
+
+[ext_resource type="Script" uid="uid://de3ghce0fqllq" path="res://Scripts/LoopManager.cs" id="1_4phmq"]
+
+[node name="LoopManager" type="Node" unique_id=2111389824]
+script = ExtResource("1_4phmq")

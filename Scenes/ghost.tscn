@@ -3,15 +3,11 @@
 [ext_resource type="Script" uid="uid://brjx2n8yymhcn" path="res://Scripts/Ghost.cs" id="1_6attn"]
 [ext_resource type="PackedScene" uid="uid://bvvn5t8hcvbxx" path="res://Scenes/torch.tscn" id="1_v5pp4"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wp5od"]
-
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_k56px"]
 
-[node name="Ghost" type="CharacterBody3D" unique_id=1761775875]
+[node name="Ghost" type="CharacterBody3D" unique_id=1761775875 node_paths=PackedStringArray("_torch")]
 script = ExtResource("1_6attn")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=856480842]
-shape = SubResource("CapsuleShape3D_wp5od")
+_torch = NodePath("Torch")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1386723229]
 
