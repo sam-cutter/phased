@@ -18,6 +18,7 @@ public partial class LoopManager : Node
 	private double _elapsedSeconds;
 	private float _spawnYaw;
 	private Label _countdownLabel;
+	private Label _loopLabel;
 	public bool _isCaught;
 	private double _freezeTimeRemaining;
 	private bool _loopLimitReached;
@@ -89,6 +90,11 @@ public partial class LoopManager : Node
 		_countdownLabel.AddThemeColorOverride("font_color", secondsLeft <= 3 ? Colors.Red : Colors.Green);
 	}
 
+	private void UpdateLoopCounter()
+	{
+		_loopLabel.Text = $"LOOP {_finishedRuns.Count + 1}/{_maxLoops}";
+	}
+
 	// Saves the completed run and starts a new snapshot list for the next loop.
 	public void FinishLoop()
 	{
@@ -116,6 +122,7 @@ public partial class LoopManager : Node
 		}
 
 		_finishedRuns.Add(_currentRun);
+		UpdateLoopCounter();
 		_currentRun = new List<PlayerSnapshot>();
 		_elapsedSeconds = 0;
 		UpdateCountdown();
@@ -154,6 +161,24 @@ public partial class LoopManager : Node
 		_audio = GetNode<AudioManager>("/root/AudioManager");
 		_player._loopManager = this;
 		CreateCaughtOverlay();
+
+		var loopHud = new CanvasLayer { Layer = 1 };
+		AddChild(loopHud);
+		_loopLabel = new Label
+		{
+			Name = "LoopCounter",
+			HorizontalAlignment = HorizontalAlignment.Center,
+			MouseFilter = Control.MouseFilterEnum.Ignore
+		};
+		_loopLabel.AddThemeFontSizeOverride("font_size", 35);
+		_loopLabel.AddThemeColorOverride("font_color", Colors.White);
+		_loopLabel.AddThemeColorOverride("font_outline_color", Colors.Black);
+		_loopLabel.AddThemeConstantOverride("outline_size", 4);
+		loopHud.AddChild(_loopLabel);
+		_loopLabel.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopWide);
+		_loopLabel.OffsetTop = 30;
+		_loopLabel.OffsetBottom = 80;
+		UpdateLoopCounter();
 
 		_countdownLabel = new Label
 		{
