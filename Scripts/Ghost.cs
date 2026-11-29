@@ -1,43 +1,43 @@
 using Godot;
-using System;
+using System.Collections.Generic;
 
 public partial class Ghost : CharacterBody3D
 {
-	public const float Speed = 5.0f;
-	public const float JumpVelocity = 4.5f;
+	[Export] private Torch _torch;
+	
+	private List<PlayerSnapshot> _snapshots;
+	private int _snapshotIndex;
+
+	public void StartReplay(List<PlayerSnapshot> snapshots)
+	{
+		_snapshots = snapshots;
+		_snapshotIndex = 0;
+	}
+
+	public void ApplySnapshot(PlayerSnapshot snapshot)
+	{
+		GlobalPosition = snapshot.Position;
+		GlobalRotation = new(0, snapshot.Yaw, 0);
+		_torch.GlobalRotation = snapshot.TorchRotation.GetEuler();
+	}
+
+	public bool CanSee(Player player) {
+		Vector3 toPlayer = player.GlobalPosition - GlobalPosition;
+
+		if (toPlayer.Length() > _torch.Light.SpotRange) return false;
+
+		Vector3 forward = -GlobalTransform.Basis.Z.Normalized();
+
+		if (forward.Dot(toPlayer.Normalized()) < Mathf.Cos(Mathf.DegToRad(_torch.Light.SpotAngle / 2))) return false;
+
+		return true;
+	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Vector3 velocity = Velocity;
+		if (_snapshots == null || _snapshotIndex >= _snapshots.Count) return;
 
-		// Add the gravity.
-		if (!IsOnFloor())
-		{
-			velocity += GetGravity() * (float)delta;
-		}
-
-		// Handle Jump.
-		if (Input.IsActionJustPressed("ui_accept") && IsOnFloor())
-		{
-			velocity.Y = JumpVelocity;
-		}
-
-		// Get the input direction and handle the movement/deceleration.
-		// As good practice, you should replace UI actions with custom gameplay actions.
-		Vector2 inputDir = Input.GetVector("ui_left", "ui_right", "ui_up", "ui_down");
-		Vector3 direction = (Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
-		if (direction != Vector3.Zero)
-		{
-			velocity.X = direction.X * Speed;
-			velocity.Z = direction.Z * Speed;
-		}
-		else
-		{
-			velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
-			velocity.Z = Mathf.MoveToward(Velocity.Z, 0, Speed);
-		}
-
-		Velocity = velocity;
-		MoveAndSlide();
+		ApplySnapshot(_snapshots[_snapshotIndex]);
+		_snapshotIndex++;
 	}
 }

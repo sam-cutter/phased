@@ -2,7 +2,7 @@ using Godot;
 
 public partial class Player : CharacterBody3D
 {
-	[Export] private float _speed = 5.0f;
+	[Export] private float _speed = 3.0f;
 	[Export] private float _acceleration = 40f;
 	[Export] private float _deceleration = 30f;
 
@@ -13,6 +13,10 @@ public partial class Player : CharacterBody3D
 
 	[Export] private Node3D _torch;
 	[Export] private float _torchAimDistance = 10f;
+
+	[Export] private float _bobFrequency = 3.5f;
+	[Export] private float _bobAmplitude = 0.03f;
+	private double _bobTime = 0;
 
 	public void ResetForRespawn(Vector3 position, float yaw)
 	{
@@ -47,6 +51,12 @@ public partial class Player : CharacterBody3D
 		MoveAndSlide();
 
 		_torch.LookAt(_camera.GlobalPosition - _camera.GlobalTransform.Basis.Z * _torchAimDistance);
+
+		_bobTime += delta * Velocity.Length();
+		float bobHorizontalDisplacement = (float)Mathf.Sin(_bobTime * _bobFrequency / 2) * (_bobAmplitude * Velocity.Length() / _speed);
+		float bobVerticalDisplacement = (float)Mathf.Sin(_bobTime * _bobFrequency) * (_bobAmplitude * Velocity.Length() / _speed);
+
+		_camera.Position = new Vector3(bobHorizontalDisplacement, 0.7f + bobVerticalDisplacement, 0);
 	}
 
 	public override void _Input(InputEvent @event)
@@ -62,7 +72,7 @@ public partial class Player : CharacterBody3D
 
 			// Rotate the camera and clamp so that the player can't look too far up or down
 			_camera.RotateX(-motion.Relative.Y * _verticalSensitivity);
-			_camera.Rotation = new(Mathf.Clamp(_camera.Rotation.X, Mathf.DegToRad(-85), Mathf.DegToRad(85)),0, 0);
+			_camera.Rotation = new(Mathf.Clamp(_camera.Rotation.X, Mathf.DegToRad(-85), Mathf.DegToRad(85)), 0, 0);
 		}
 		if (@event.IsActionPressed("ui_cancel"))
 		{
@@ -95,5 +105,6 @@ public readonly struct PlayerSnapshot(Vector3 position, float yaw, float pitch, 
 	// The pitch of the camera
 	public readonly float Pitch = pitch;
 
+	// The global angle of the torch
 	public readonly Quaternion TorchRotation = torchRotation;
 }
