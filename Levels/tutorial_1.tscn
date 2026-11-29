@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://viu5uv6wnb50"]
 
 [ext_resource type="Script" uid="uid://dtr5g8h1dx3vf" path="res://Scripts/Level.cs" id="1_0q7ef"]
-[ext_resource type="PackedScene" uid="uid://dbxer2lo30x4v" path="res://Scenes/room.tscn" id="2_h4wlr"]
 [ext_resource type="PackedScene" uid="uid://day16fdri82v8" path="res://Scenes/player.tscn" id="2_np6cu"]
 [ext_resource type="PackedScene" uid="uid://cllpomd4vtjqt" path="res://Scenes/pressure_plate.tscn" id="3_np6cu"]
 [ext_resource type="PackedScene" uid="uid://srdm1tko4ubm" path="res://Scenes/loop_manager.tscn" id="3_vhw41"]
@@ -9,7 +8,6 @@
 [ext_resource type="Material" uid="uid://t5e1opb1bsyb" path="res://box_mat.tres" id="5_hc5y7"]
 [ext_resource type="Script" uid="uid://v43o7u2nyey3" path="res://Scripts/Door.cs" id="6_apahf"]
 [ext_resource type="PackedScene" uid="uid://bpfrxcaqxervw" path="res://Scenes/weighted_pressure_plate.tscn" id="9_vhw41"]
-[ext_resource type="PackedScene" uid="uid://ctqelmh5wcnwi" path="res://Scenes/corridor.tscn" id="10_hc5y7"]
 [ext_resource type="PackedScene" uid="uid://sq1xtc78t8fo" path="res://Scenes/goal.tscn" id="11_apahf"]
 [ext_resource type="PackedScene" path="res://Scenes/centred_overlay.tscn" id="12_sjei0"]
 
@@ -29,40 +27,62 @@ _player = NodePath("../Player")
 [node name="CanvasLayer" parent="." unique_id=607212544 instance=ExtResource("12_sjei0")]
 label = "DESYNC SUCCESSFUL"
 
-[node name="Room" parent="." unique_id=885725912 instance=ExtResource("2_h4wlr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24800134, -0.24274206, 0.030001163)
-collision_mask = 1
+[node name="StartRoom" type="CSGBox3D" parent="." unique_id=1316300970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.25, 0)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("5_hc5y7")
 
-[node name="PressurePlate" parent="Room" unique_id=2068470818 node_paths=PackedStringArray("Doors") instance=ExtResource("3_np6cu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+[node name="Hollow" type="CSGBox3D" parent="StartRoom" unique_id=1777242071]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("5_hc5y7")
+
+[node name="PressurePlate" parent="StartRoom" unique_id=2068470818 node_paths=PackedStringArray("Doors") instance=ExtResource("3_np6cu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
 Doors = [NodePath("../Door")]
 
-[node name="Door" type="CSGBox3D" parent="Room" unique_id=618186170]
+[node name="Door" type="CSGBox3D" parent="StartRoom" unique_id=618186170]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -4.9)
 operation = 2
 size = Vector3(0.2, 2.8, 2.8)
 material = ExtResource("5_hc5y7")
 script = ExtResource("6_apahf")
 
-[node name="WeightedPressurePlate" parent="Room" unique_id=1757451408 node_paths=PackedStringArray("Doors") instance=ExtResource("9_vhw41")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+[node name="WeightedPressurePlate" parent="StartRoom" unique_id=1757451408 node_paths=PackedStringArray("Doors") instance=ExtResource("9_vhw41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1)
 Doors = [NodePath("../WeightedDoor")]
 Duration = 3
 
-[node name="WeightedDoor" type="CSGBox3D" parent="Room" unique_id=2069014982]
+[node name="WeightedDoor" type="CSGBox3D" parent="StartRoom" unique_id=2069014982]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -4.9)
 operation = 2
 size = Vector3(0.2, 2.8, 2.8)
 material = ExtResource("5_hc5y7")
 script = ExtResource("6_apahf")
 
-[node name="Corridor" parent="." unique_id=1570283028 instance=ExtResource("10_hc5y7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.25, 6)
-size = Vector3(3, 3, 2)
+[node name="GoalRoom" type="CSGBox3D" parent="." unique_id=236175188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.25, -10)
+use_collision = true
+size = Vector3(10, 3, 10)
 material = ExtResource("5_hc5y7")
 
-[node name="Room2" parent="." unique_id=932259364 instance=ExtResource("2_h4wlr")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.25, -0.25, 12)
+[node name="Hollow" type="CSGBox3D" parent="GoalRoom" unique_id=394976842]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("5_hc5y7")
 
-[node name="Goal" parent="Room2" unique_id=2098700912 node_paths=PackedStringArray("Overlay") instance=ExtResource("11_apahf")]
+[node name="Exit1" type="CSGBox3D" parent="GoalRoom" unique_id=2011026389]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 4.9)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_hc5y7")
+
+[node name="Exit2" type="CSGBox3D" parent="GoalRoom" unique_id=1852474097]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 2, 0, 4.9)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_hc5y7")
+
+[node name="Goal" parent="GoalRoom" unique_id=753239208 node_paths=PackedStringArray("Overlay") instance=ExtResource("11_apahf")]
 Overlay = NodePath("../../CanvasLayer")
