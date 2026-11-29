@@ -238,7 +238,7 @@ label = "DESYNC SUCCESSFUL"
 
 [node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_player") instance=ExtResource("7_r8hce")]
 _loopDurationSeconds = 30.0
-_roomBSpawn = Vector3(-20, 0, 0)
+_roomBSpawn = Vector3(-20, -0.25, 0)
 _player = NodePath("../Player")
 _ghostScene = ExtResource("8_ca0bt")
 

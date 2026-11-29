@@ -20,7 +20,7 @@ public partial class Ghost : CharacterBody3D
 		Vector3 toPlayer = player.GlobalPosition - _scareStart;
 		toPlayer.Y = 0;
 		float distance = toPlayer.Length();
-		float travel = Mathf.Clamp(distance - 2.0f, 0, 3.5f);
+		float travel = Mathf.Clamp(distance - 1.6f, 0, 4.5f);
 		_scareTarget = _scareStart + toPlayer.Normalized() * travel;
 		UpdateScare(player.ViewCamera, 0);
 	}
@@ -28,7 +28,7 @@ public partial class Ghost : CharacterBody3D
 	public void UpdateScare(Camera3D camera, float elapsed)
 	{
 		// Give the player a moment to register it, then visibly accelerate closer.
-		float progress = Mathf.Clamp((elapsed - 0.10f) / 0.75f, 0, 1);
+		float progress = Mathf.Clamp((elapsed - 0.05f) / 0.55f, 0, 1);
 		float eased = progress * progress * (3 - 2 * progress);
 		GlobalPosition = _scareStart.Lerp(_scareTarget, eased);
 		Vector3 facingTarget = camera.GlobalPosition;

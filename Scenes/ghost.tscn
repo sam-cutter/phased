@@ -7,6 +7,17 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aqe1g"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eyes"]
+albedo_color = Color(0.015, 0.015, 0.02, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+material = SubResource("StandardMaterial3D_eyes")
+radius = 0.09
+height = 0.18
+radial_segments = 16
+rings = 8
+
 [node name="Ghost" type="CharacterBody3D" unique_id=2024171644 node_paths=PackedStringArray("_torch")]
 collision_layer = 4
 script = ExtResource("1_6attn")
@@ -14,6 +25,16 @@ _torch = NodePath("Torch")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1263652961]
 mesh = SubResource("CapsuleMesh_k56px")
+
+[node name="LeftEye" type="MeshInstance3D" parent="."]
+position = Vector3(-0.16, 0.65, -0.46)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_eye")
+
+[node name="RightEye" type="MeshInstance3D" parent="."]
+position = Vector3(0.16, 0.65, -0.46)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_eye")
 
 [node name="Torch" parent="." unique_id=1263560213 instance=ExtResource("1_v5pp4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
