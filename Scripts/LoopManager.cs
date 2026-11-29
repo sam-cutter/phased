@@ -105,8 +105,11 @@ public partial class LoopManager : Node
 			{
 				aghost.SetPhysicsProcess(false);
 			}
-			// Lose screen?
-			GD.Print("you lose");
+			var loseScreen = GD.Load<PackedScene>("res://Scenes/centred_overlay.tscn").Instantiate<CentredOverlay>();
+			loseScreen.label = "SYNCED (you shouldn't be)";
+			loseScreen.LabelColor = new Color(1.0f, 0.25f, 0.25f);
+			AddChild(loseScreen);
+			loseScreen.SetOpen(true);
 			return;
 		}
 

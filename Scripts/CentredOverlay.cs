@@ -4,12 +4,15 @@ public partial class CentredOverlay : CanvasLayer
 {
 	[Export] public bool StartVisible = false;
 	[Export] public string label = "";
+	[Export] public Color LabelColor = Colors.White;
 	
 	public override void _Ready()
 	{
 		ProcessMode = ProcessModeEnum.Always;
 		Visible = StartVisible;
-		GetNode<Label>("CenterContainer/PanelContainer/VBoxContainer/Label").Text = label;
+		var message = GetNode<Label>("CenterContainer/PanelContainer/VBoxContainer/Label");
+		message.Text = label;
+		message.AddThemeColorOverride("font_color", LabelColor);
 		GetNode<Button>("CenterContainer/PanelContainer/VBoxContainer/Button").Pressed += () =>
 		{
 			GetTree().Paused = false;
