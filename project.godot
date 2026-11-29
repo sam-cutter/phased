@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="PHASED"
-run/main_scene="uid://bgntebcxfd3b7"
+run/main_scene="uid://cjllnc5a6fwjc"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
