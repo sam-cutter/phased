@@ -34,7 +34,7 @@ public partial class PressurePlate : Area3D
 
 	private void OnBodyEntered(Node3D body)
 	{
-		if (!(body is Player)) return;
+		if (!(body is Player || body is Ghost)) return;
 		_bodiesOnPlate++;
 		if (_bodiesOnPlate == 1)
 		{
@@ -45,7 +45,7 @@ public partial class PressurePlate : Area3D
 
 	private void OnBodyExited(Node3D body)
 	{
-		if (!(body is Player)) return;
+		if (!(body is Player || body is Ghost)) return;
 		_bodiesOnPlate--;
 		if (_bodiesOnPlate == 0)
 		{

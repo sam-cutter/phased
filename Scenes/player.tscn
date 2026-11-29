@@ -8,6 +8,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_aqe1g"]
 
 [node name="Player" type="CharacterBody3D" unique_id=418453552 node_paths=PackedStringArray("_camera", "_torch")]
+collision_layer = 2
 script = ExtResource("1_cvnsp")
 _camera = NodePath("Camera3D")
 _torch = NodePath("Torch")
