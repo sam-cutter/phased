@@ -18,6 +18,23 @@ public partial class Player : CharacterBody3D
 	[Export] private float _bobAmplitude = 0.03f;
 	private double _bobTime = 0;
 	public LoopManager _loopManager;
+	public Camera3D ViewCamera => _camera;
+
+	public void FocusCaughtGhost(Vector3 ghostPosition, double delta)
+	{
+		Vector3 target = ghostPosition + Vector3.Up * 0.5f;
+		Vector3 direction = target - _camera.GlobalPosition;
+		if (direction.LengthSquared() < 0.001f) return;
+		// Turn toward the real ghost instead of relocating it in front of the lens.
+		if (Mathf.Abs(direction.Normalized().Dot(Vector3.Up)) < 0.999f)
+		{
+			Quaternion facing = Basis.LookingAt(direction, Vector3.Up).GetRotationQuaternion();
+			Quaternion current = _camera.GlobalBasis.GetRotationQuaternion();
+			_camera.GlobalBasis = new Basis(current.Slerp(facing, 1 - Mathf.Exp(-8 * (float)delta)));
+		}
+		if (_torch.GlobalPosition.DistanceSquaredTo(target) > 0.001f)
+			_torch.LookAt(target, Vector3.Up);
+	}
 
 	public void ResetForRespawn(Vector3 position, float yaw)
 	{

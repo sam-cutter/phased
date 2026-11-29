@@ -21,11 +21,63 @@ public partial class LoopManager : Node
 	public bool _isCaught;
 	private double _freezeTimeRemaining;
 	private bool _loopLimitReached;
+	private CanvasLayer _caughtOverlay;
+	private ShaderMaterial _caughtMaterial;
+	private Ghost _catchingGhost;
+	private double _scareElapsed;
 
-	private void FreezePlayer()
+	private void FreezePlayer(Ghost ghost)
 	{
 		_isCaught = true;
 		_freezeTimeRemaining = 3.0;
+		_scareElapsed = 0;
+		_catchingGhost = ghost;
+		ghost.BeginScare(_player);
+		_caughtMaterial.SetShaderParameter("elapsed", 0.0f);
+		_caughtOverlay.Visible = true;
+	}
+
+	private void CreateCaughtOverlay()
+	{
+		_caughtOverlay = new CanvasLayer { Layer = 5, Visible = false };
+		AddChild(_caughtOverlay);
+		_caughtMaterial = new ShaderMaterial
+		{
+			Shader = GD.Load<Shader>("res://Shaders/caught_overlay.gdshader")
+		};
+		var tint = new ColorRect
+		{
+			Material = _caughtMaterial,
+			MouseFilter = Control.MouseFilterEnum.Ignore
+		};
+		_caughtOverlay.AddChild(tint);
+		tint.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+
+		var warning = new Label
+		{
+			Text = "YOU WERE SEEN.",
+			HorizontalAlignment = HorizontalAlignment.Center,
+			VerticalAlignment = VerticalAlignment.Center,
+			AutowrapMode = TextServer.AutowrapMode.WordSmart,
+			MouseFilter = Control.MouseFilterEnum.Ignore
+		};
+		warning.AddThemeFontSizeOverride("font_size", 42);
+		warning.AddThemeColorOverride("font_color", new Color(0.8f, 0.06f, 0.08f));
+		warning.AddThemeColorOverride("font_outline_color", new Color(0.06f, 0, 0, 0.9f));
+		warning.AddThemeConstantOverride("outline_size", 6);
+		_caughtOverlay.AddChild(warning);
+		warning.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+		warning.AnchorTop = 0.10f;
+		warning.AnchorBottom = 0.24f;
+	}
+
+	public override void _Process(double delta)
+	{
+		if (!_isCaught) return;
+		_scareElapsed += delta;
+		_caughtMaterial.SetShaderParameter("elapsed", (float)_scareElapsed);
+		_catchingGhost.UpdateScare(_player.ViewCamera, (float)_scareElapsed);
+		_player.FocusCaughtGhost(_catchingGhost.GlobalPosition, delta);
 	}
 
 	private void UpdateCountdown()
@@ -76,6 +128,9 @@ public partial class LoopManager : Node
 
 	public void RestartCurrentLoop()
 	{
+		_isCaught = false;
+		_caughtOverlay.Visible = false;
+		_catchingGhost = null;
 		_currentRun.Clear();
 		_elapsedSeconds = 0;
 		UpdateCountdown();
@@ -91,6 +146,7 @@ public partial class LoopManager : Node
 	public override void _Ready()
 	{
 		_player._loopManager = this;
+		CreateCaughtOverlay();
 
 		_countdownLabel = new Label
 		{
@@ -122,7 +178,6 @@ public partial class LoopManager : Node
 			_freezeTimeRemaining -= delta;
 			if (_freezeTimeRemaining <= 0)
 			{
-				_isCaught = false;
 				RestartCurrentLoop();
 			}
 			return;
@@ -136,7 +191,7 @@ public partial class LoopManager : Node
 
 			if (ghost.CanSee(_player))
 			{
-				FreezePlayer();
+				FreezePlayer(ghost);
 				return;
 			}
 		}
