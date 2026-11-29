@@ -1,20 +1,30 @@
-[gd_scene format=3 uid="uid://cjllnc5a6fwjc"]
+[gd_scene format=3 uid="uid://c468kcrlpod8n"]
 
-[ext_resource type="Script" uid="uid://dtr5g8h1dx3vf" path="res://Scripts/Level.cs" id="1_on4kn"]
+[ext_resource type="Script" uid="uid://dtr5g8h1dx3vf" path="res://Scripts/Level.cs" id="1_7gpi1"]
 [ext_resource type="PackedScene" uid="uid://day16fdri82v8" path="res://Scenes/player.tscn" id="1_vly50"]
 [ext_resource type="PackedScene" uid="uid://cllpomd4vtjqt" path="res://Scenes/pressure_plate.tscn" id="2_c5erv"]
 [ext_resource type="Script" uid="uid://v43o7u2nyey3" path="res://Scripts/Door.cs" id="2_lyd6k"]
 [ext_resource type="Material" uid="uid://t5e1opb1bsyb" path="res://box_mat.tres" id="2_y4dr7"]
 [ext_resource type="PackedScene" uid="uid://sq1xtc78t8fo" path="res://Scenes/goal.tscn" id="4_2a60c"]
-[ext_resource type="PackedScene" uid="uid://c2o12d5bbcyf3" path="res://Scenes/ghost.tscn" id="4_lyd6k"]
 [ext_resource type="PackedScene" uid="uid://srdm1tko4ubm" path="res://Scenes/loop_manager.tscn" id="5_y4dr7"]
-[ext_resource type="PackedScene" uid="uid://c7x8mvvla5jgp" path="res://Scenes/pause_screen.tscn" id="6_pause"]
-[ext_resource type="PackedScene" uid="uid://dsqf68firrjlb" path="res://Scenes/centred_overlay.tscn" id="7_success"]
+[ext_resource type="PackedScene" path="res://Scenes/centred_overlay.tscn" id="6_4iphx"]
+[ext_resource type="PackedScene" uid="uid://c7x8mvvla5jgp" path="res://Scenes/pause_screen.tscn" id="7_pause"]
 
-[node name="Tutorial" type="Node3D" unique_id=907911428]
-script = ExtResource("1_on4kn")
+[node name="Tutorial2" type="Node3D" unique_id=907911428]
+script = ExtResource("1_7gpi1")
+SpawnCoordinates = Array[Vector2]([Vector2(0, 0), Vector2(-15, 20)])
+LoopDurationSeconds = 30.0
+
+[node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_level", "_player") instance=ExtResource("5_y4dr7")]
+_level = NodePath("..")
+_player = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=418453552 instance=ExtResource("1_vly50")]
+
+[node name="PauseScreen" parent="." unique_id=1439125036 instance=ExtResource("7_pause")]
+
+[node name="CanvasLayer" parent="." unique_id=607212544 instance=ExtResource("6_4iphx")]
+label = "DESYNC SUCCESSFUL"
 
 [node name="Corridor1A" type="CSGBox3D" parent="." unique_id=2096598111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
@@ -138,7 +148,7 @@ size = Vector3(10, 3, 10)
 material = ExtResource("2_y4dr7")
 
 [node name="Goal" parent="RoomE" unique_id=2061512922 node_paths=PackedStringArray("Overlay") instance=ExtResource("4_2a60c")]
-Overlay = NodePath("../../SuccessScreen")
+Overlay = NodePath("../../CanvasLayer")
 
 [node name="Hollow" type="CSGBox3D" parent="RoomE" unique_id=1482373401]
 operation = 2
@@ -168,12 +178,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
 operation = 2
 size = Vector3(0.2, 2.8, 2.8)
 material = ExtResource("2_y4dr7")
-
-[node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_player") instance=ExtResource("5_y4dr7")]
-_player = NodePath("../Player")
-_ghostScene = ExtResource("4_lyd6k")
-
-[node name="PauseScreen" parent="." instance=ExtResource("6_pause")]
-
-[node name="SuccessScreen" parent="." instance=ExtResource("7_success")]
-label = "DESYNC SUCCESSFUL"

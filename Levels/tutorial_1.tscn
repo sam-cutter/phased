@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://viu5uv6wnb50"]
+
+[ext_resource type="Script" uid="uid://dtr5g8h1dx3vf" path="res://Scripts/Level.cs" id="1_0q7ef"]
+[ext_resource type="PackedScene" uid="uid://dbxer2lo30x4v" path="res://Scenes/room.tscn" id="2_h4wlr"]
+[ext_resource type="PackedScene" uid="uid://day16fdri82v8" path="res://Scenes/player.tscn" id="2_np6cu"]
+[ext_resource type="PackedScene" uid="uid://cllpomd4vtjqt" path="res://Scenes/pressure_plate.tscn" id="3_np6cu"]
+[ext_resource type="PackedScene" uid="uid://srdm1tko4ubm" path="res://Scenes/loop_manager.tscn" id="3_vhw41"]
+[ext_resource type="PackedScene" uid="uid://c7x8mvvla5jgp" path="res://Scenes/pause_screen.tscn" id="4_hc5y7"]
+[ext_resource type="Material" uid="uid://t5e1opb1bsyb" path="res://box_mat.tres" id="5_hc5y7"]
+[ext_resource type="Script" uid="uid://v43o7u2nyey3" path="res://Scripts/Door.cs" id="6_apahf"]
+[ext_resource type="PackedScene" uid="uid://bpfrxcaqxervw" path="res://Scenes/weighted_pressure_plate.tscn" id="9_vhw41"]
+
+[node name="Tutorial1" type="Node3D" unique_id=1729998312]
+script = ExtResource("1_0q7ef")
+SpawnCoordinates = Array[Vector2]([Vector2(0, 4)])
+LoopDurationSeconds = 30.0
+
+[node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_level", "_player") instance=ExtResource("3_vhw41")]
+_level = NodePath("..")
+_player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=418453552 instance=ExtResource("2_np6cu")]
+
+[node name="PauseScreen" parent="." unique_id=837245650 instance=ExtResource("4_hc5y7")]
+
+[node name="Room" parent="." unique_id=885725912 instance=ExtResource("2_h4wlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24800134, -0.24274206, 0.030001163)
+collision_mask = 1
+
+[node name="PressurePlate" parent="Room" unique_id=2068470818 node_paths=PackedStringArray("Doors") instance=ExtResource("3_np6cu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+Doors = [NodePath("../Door")]
+
+[node name="Door" type="CSGBox3D" parent="Room" unique_id=618186170]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -4.9)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_hc5y7")
+script = ExtResource("6_apahf")
+
+[node name="WeightedPressurePlate" parent="Room" unique_id=1757451408 node_paths=PackedStringArray("Doors") instance=ExtResource("9_vhw41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+Doors = [NodePath("../WeightedDoor")]
+Duration = 3
+
+[node name="WeightedDoor" type="CSGBox3D" parent="Room" unique_id=2069014982]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -4.9)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_hc5y7")
+script = ExtResource("6_apahf")

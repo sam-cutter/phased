@@ -3,25 +3,24 @@ using System.Collections.Generic;
 
 public partial class LoopManager : Node
 {
-	private const int _maxLoops = 3;
-	private static readonly Vector3 _startSpawn = new(0, -0.25f, 0);
+	[Export] private Level _level;
 
-	[Export] private double _loopDurationSeconds = 15;
-	[Export] private Vector3 _roomBSpawn = new(-15, -0.25f, 20);
 	[Export] private Player _player;
-	[Export] private PackedScene _ghostScene;
 
-	private readonly List<List<PlayerSnapshot>> _finishedRuns = new();
-	private readonly List<Ghost> _ghosts = new();
-
+	private readonly List<(Ghost, List<PlayerSnapshot>)> _ghostRuns = [];
 	private List<PlayerSnapshot> _currentRun;
+	
 	private double _elapsedSeconds;
 	private float _spawnYaw;
+
 	private Label _countdownLabel;
 	private Label _loopLabel;
+
 	public bool _isCaught;
 	private double _freezeTimeRemaining;
 	private bool _loopLimitReached;
+
+	[Export] private PackedScene _ghostScene;
 	private CanvasLayer _caughtOverlay;
 	private ShaderMaterial _caughtMaterial;
 	private Ghost _catchingGhost;
@@ -85,14 +84,14 @@ public partial class LoopManager : Node
 
 	private void UpdateCountdown()
 	{
-		double secondsLeft = System.Math.Max(0, _loopDurationSeconds - _elapsedSeconds);
+		double secondsLeft = System.Math.Max(0, _level.LoopDurationSeconds - _elapsedSeconds);
 		_countdownLabel.Text = $"Time: {secondsLeft:F2}";
 		_countdownLabel.AddThemeColorOverride("font_color", secondsLeft <= 3 ? Colors.Red : Colors.Green);
 	}
 
 	private void UpdateLoopCounter()
 	{
-		_loopLabel.Text = $"LOOP {_finishedRuns.Count + 1}/{_maxLoops}";
+		_loopLabel.Text = $"LOOP {_ghostRuns.Count + 1}/{_level.MaxLoops}";
 	}
 
 	// Saves the completed run and starts a new snapshot list for the next loop.
@@ -100,18 +99,18 @@ public partial class LoopManager : Node
 	{
 		if (_loopLimitReached || _player.InputLocked) return;
 
-		int currentLoop = _finishedRuns.Count + 1;
-		if (currentLoop >= _maxLoops)
+		int currentLoop = _ghostRuns.Count + 1;
+		if (currentLoop >= _level.MaxLoops)
 		{
 			_loopLimitReached = true;
-			_elapsedSeconds = _loopDurationSeconds;
+			_elapsedSeconds = _level.LoopDurationSeconds;
 			UpdateCountdown();
 			_player.LockInput();
 			_player.Velocity = Vector3.Zero;
 			_player.SetPhysicsProcess(false);
-			foreach (Ghost aghost in _ghosts)
+			foreach ((Ghost g, _)in _ghostRuns)
 			{
-				aghost.SetPhysicsProcess(false);
+				g.SetPhysicsProcess(false);
 			}
 			var loseScreen = GD.Load<PackedScene>("res://Scenes/centred_overlay.tscn").Instantiate<CentredOverlay>();
 			loseScreen.label = "SYNCED (you shouldn't be)";
@@ -121,20 +120,19 @@ public partial class LoopManager : Node
 			return;
 		}
 
-		_finishedRuns.Add(_currentRun);
+		Ghost ghost = _ghostScene.Instantiate<Ghost>();
+		_ghostRuns.Add((ghost, _currentRun));
 		UpdateLoopCounter();
-		_currentRun = new List<PlayerSnapshot>();
+		_currentRun = [];
 		_elapsedSeconds = 0;
 		UpdateCountdown();
-		_player.ResetForRespawn(_roomBSpawn, _spawnYaw);
-		Ghost ghost = _ghostScene.Instantiate<Ghost>();
+		_player.ResetForRespawn(_level.GetIthSpawn(_ghostRuns.Count), _spawnYaw);
 		ghost._loopManager = this;
 		GetParent().AddChild(ghost);
-		_ghosts.Add(ghost);
 
-		for (int i = 0; i < _ghosts.Count; i++)
+		foreach ((Ghost g, List<PlayerSnapshot> r) in _ghostRuns)
 		{
-			_ghosts[i].StartReplay(_finishedRuns[i]);
+			g.StartReplay(r);
 		}
 	}
 
@@ -147,11 +145,10 @@ public partial class LoopManager : Node
 		_currentRun.Clear();
 		_elapsedSeconds = 0;
 		UpdateCountdown();
-		Vector3 spawn = _finishedRuns.Count == 0 ? _startSpawn : _roomBSpawn;
-		_player.ResetForRespawn(spawn, _spawnYaw);
-		for (int i = 0; i < _ghosts.Count; i++)
+		_player.ResetForRespawn(_level.GetIthSpawn(_ghostRuns.Count), _spawnYaw);
+		foreach ((Ghost g, List<PlayerSnapshot> r) in _ghostRuns)
 		{
-			_ghosts[i].StartReplay(_finishedRuns[i]);
+			g.StartReplay(r);
 		}
 	}
 
@@ -189,9 +186,9 @@ public partial class LoopManager : Node
 		AddChild(_countdownLabel);
 		UpdateCountdown();
 
-		_currentRun = new List<PlayerSnapshot>();
+		_currentRun = [];
 		_spawnYaw = _player.Rotation.Y;
-		_player.ResetForRespawn(_startSpawn, _spawnYaw);
+		_player.ResetForRespawn(_level.GetIthSpawn(0), _spawnYaw);
 	}
 
 	// Called every frame. 'delta' is the elapsed time in seconds since the previous frame.
@@ -217,10 +214,8 @@ public partial class LoopManager : Node
 
 		if (_player.InputLocked) return;
 
-		foreach (Ghost ghost in _ghosts)
+		foreach ((Ghost ghost, _) in _ghostRuns)
 		{
-			// GD.Print(ghost.CanSee(_player));
-
 			if (ghost.CanSee(_player))
 			{
 				FreezePlayer(ghost);
@@ -231,7 +226,7 @@ public partial class LoopManager : Node
 		_currentRun.Add(_player.TakeSnapshot());
 		_elapsedSeconds += delta;
 		UpdateCountdown();
-		if (_elapsedSeconds >= _loopDurationSeconds || Input.IsActionJustPressed("fast_forward"))
+		if (_elapsedSeconds >= _level.LoopDurationSeconds || Input.IsActionJustPressed("fast_forward"))
 		{
 			FinishLoop();
 		}
