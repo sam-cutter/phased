@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://srdm1tko4ubm"]
 
 [ext_resource type="Script" uid="uid://de3ghce0fqllq" path="res://Scripts/LoopManager.cs" id="1_4phmq"]
+[ext_resource type="PackedScene" uid="uid://c2o12d5bbcyf3" path="res://Scenes/ghost.tscn" id="2_3x5fr"]
 
 [node name="LoopManager" type="Node" unique_id=2111389824]
 script = ExtResource("1_4phmq")
+_ghostScene = ExtResource("2_3x5fr")
