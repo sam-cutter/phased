@@ -74,7 +74,7 @@ public partial class LoopManager : Node
 		}
 	}
 
-	private void RestartCurrentLoop()
+	public void RestartCurrentLoop()
 	{
 		_currentRun.Clear();
 		_elapsedSeconds = 0;
