@@ -25,6 +25,7 @@ public partial class LoopManager : Node
 	private ShaderMaterial _caughtMaterial;
 	private Ghost _catchingGhost;
 	private double _scareElapsed;
+	private AudioManager _audio;
 
 	private void FreezePlayer(Ghost ghost)
 	{
@@ -32,6 +33,7 @@ public partial class LoopManager : Node
 		_freezeTimeRemaining = 3.0;
 		_scareElapsed = 0;
 		_catchingGhost = ghost;
+		_audio.PlayCaught();
 		ghost.BeginScare(_player);
 		_caughtMaterial.SetShaderParameter("elapsed", 0.0f);
 		_caughtOverlay.Visible = true;
@@ -131,6 +133,7 @@ public partial class LoopManager : Node
 
 	public void RestartCurrentLoop()
 	{
+		_audio.StopCaught();
 		_isCaught = false;
 		_caughtOverlay.Visible = false;
 		_catchingGhost = null;
@@ -148,6 +151,7 @@ public partial class LoopManager : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		_audio = GetNode<AudioManager>("/root/AudioManager");
 		_player._loopManager = this;
 		CreateCaughtOverlay();
 
@@ -206,5 +210,11 @@ public partial class LoopManager : Node
 		{
 			FinishLoop();
 		}
+	}
+
+	public override void _ExitTree()
+	{
+		// Scene changes and manual restarts must also end the scare sound.
+		if (IsInstanceValid(_audio)) _audio.StopCaught();
 	}
 }
