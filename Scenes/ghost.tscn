@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c2o12d5bbcyf3"]
 
-[ext_resource type="Script" uid="uid://brjx2n8yymhcn" path="res://Ghost.cs" id="1_6attn"]
-[ext_resource type="PackedScene" uid="uid://bvvn5t8hcvbxx" path="res://torch.tscn" id="1_v5pp4"]
+[ext_resource type="Script" uid="uid://brjx2n8yymhcn" path="res://Scripts/Ghost.cs" id="1_6attn"]
+[ext_resource type="PackedScene" uid="uid://bvvn5t8hcvbxx" path="res://Scenes/torch.tscn" id="1_v5pp4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wp5od"]
 
