@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://ccuftrdkq5pyv"]
+
+[ext_resource type="Script" uid="uid://cvxfx82r54ko7" path="res://Scripts/TitleScreen.cs" id="1_klylv"]
+[ext_resource type="PackedScene" uid="uid://cjllnc5a6fwjc" path="res://Scenes/tutorial.tscn" id="2_p3fck"]
+
+[node name="TitleScreen" type="Control" unique_id=2109726374 node_paths=PackedStringArray("_tutorialButton", "_hauntedHouseButton", "_exitButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_klylv")
+_tutorialButton = NodePath("CenterContainer/VBoxContainer/PlayButtons/TutorialButton")
+_hauntedHouseButton = NodePath("CenterContainer/VBoxContainer/PlayButtons/HauntedHouseButton")
+_exitButton = NodePath("CenterContainer/VBoxContainer/CenterContainer/ExitButton")
+_tutorialScene = ExtResource("2_p3fck")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=28829724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0.09803922, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1448011903]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1858195408]
+custom_minimum_size = Vector2(0, 400)
+propagate_maximum_size = false
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=762047596]
+layout_mode = 2
+theme_override_font_sizes/font_size = 120
+text = "PHASED"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer/Title" unique_id=1086767518]
+layout_mode = 0
+offset_top = 145.0
+offset_right = 464.0
+offset_bottom = 179.0
+theme_override_font_sizes/font_size = 24
+text = "out of sync"
+horizontal_alignment = 1
+
+[node name="Gap1" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1032311913]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="PlayButtons" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1187979776]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 27
+
+[node name="TutorialButton" type="Button" parent="CenterContainer/VBoxContainer/PlayButtons" unique_id=929452042]
+layout_mode = 2
+text = "TUTORIAL"
+
+[node name="HauntedHouseButton" type="Button" parent="CenterContainer/VBoxContainer/PlayButtons" unique_id=829483433]
+layout_mode = 2
+disabled = true
+text = "HAUNTED HOUSE"
+
+[node name="Gap2" type="Control" parent="CenterContainer/VBoxContainer" unique_id=845978973]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/VBoxContainer" unique_id=1018682318]
+layout_mode = 2
+
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer" unique_id=1995200836]
+layout_mode = 2
+text = "EXIT"

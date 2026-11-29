@@ -17,6 +17,7 @@ public partial class Player : CharacterBody3D
 	[Export] private float _bobFrequency = 3.5f;
 	[Export] private float _bobAmplitude = 0.03f;
 	private double _bobTime = 0;
+	public LoopManager _loopManager;
 
 	public void ResetForRespawn(Vector3 position, float yaw)
 	{
@@ -32,11 +33,12 @@ public partial class Player : CharacterBody3D
 	public void LockInput()
 	{
 		InputLocked = true;
-		Input.MouseMode = Input.MouseModeEnum.Confined;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (_loopManager?._isCaught == true) return;
+
 		Vector2 input = InputLocked ? Vector2.Zero : Input.GetVector("move_left", "move_right", "move_forward", "move_back");
 		Vector3 direction = new(input.X, 0, input.Y);
 
@@ -61,12 +63,11 @@ public partial class Player : CharacterBody3D
 
 	public override void _Input(InputEvent @event)
 	{
+		if (_loopManager?._isCaught == true) return;
+
 		if (InputLocked) return;
 		if (@event is InputEventMouseMotion motion)
 		{
-			// If the mouse is not currently captured and is visible, ignore
-			if (Input.MouseMode != Input.MouseModeEnum.Captured) return;
-
 			// Rotate the entire `Player` node
 			RotateY(-motion.Relative.X * _horizontalSensitivity);
 
@@ -74,23 +75,6 @@ public partial class Player : CharacterBody3D
 			_camera.RotateX(-motion.Relative.Y * _verticalSensitivity);
 			_camera.Rotation = new(Mathf.Clamp(_camera.Rotation.X, Mathf.DegToRad(-85), Mathf.DegToRad(85)), 0, 0);
 		}
-		if (@event.IsActionPressed("ui_cancel"))
-		{
-			// If we want to stop controlling the player, make the mouse visible
-			Input.MouseMode = Input.MouseModeEnum.Visible;
-		}
-		if (@event is InputEventMouseButton)
-		{
-			if (Input.MouseMode != Input.MouseModeEnum.Visible) return;
-
-			// If we want to control the player again, make the mouse invisible
-			Input.MouseMode = Input.MouseModeEnum.Captured;
-		}
-	}
-
-	public override void _Ready()
-	{
-		Input.MouseMode = Input.MouseModeEnum.Captured;
 	}
 }
 

@@ -17,6 +17,15 @@ public partial class LoopManager : Node
 	private double _elapsedSeconds;
 	private float _spawnYaw;
 	private Label _countdownLabel;
+	public bool _isCaught;
+	private double _freezeTimeRemaining;
+	private bool _loopLimitReached;
+
+	private void FreezePlayer()
+	{
+		_isCaught = true;
+		_freezeTimeRemaining = 3.0;
+	}
 
 	private void UpdateCountdown()
 	{
@@ -28,12 +37,33 @@ public partial class LoopManager : Node
 	// Saves the completed run and starts a new snapshot list for the next loop.
 	public void FinishLoop()
 	{
+		if (_loopLimitReached || _player.InputLocked) return;
+
+		int currentLoop = _finishedRuns.Count + 1;
+		if (currentLoop >= _maxLoops)
+		{
+			_loopLimitReached = true;
+			_elapsedSeconds = _loopDurationSeconds;
+			UpdateCountdown();
+			_player.LockInput();
+			_player.Velocity = Vector3.Zero;
+			_player.SetPhysicsProcess(false);
+			foreach (Ghost aghost in _ghosts)
+			{
+				aghost.SetPhysicsProcess(false);
+			}
+			// Lose screen?
+			GD.Print("you lose");
+			return;
+		}
+
 		_finishedRuns.Add(_currentRun);
 		_currentRun = new List<PlayerSnapshot>();
 		_elapsedSeconds = 0;
 		UpdateCountdown();
 		_player.ResetForRespawn(_roomBSpawn, _spawnYaw);
 		Ghost ghost = _ghostScene.Instantiate<Ghost>();
+		ghost._loopManager = this;
 		GetParent().AddChild(ghost);
 		_ghosts.Add(ghost);
 
@@ -43,9 +73,24 @@ public partial class LoopManager : Node
 		}
 	}
 
+	public void RestartCurrentLoop()
+	{
+		_currentRun.Clear();
+		_elapsedSeconds = 0;
+		UpdateCountdown();
+		Vector3 spawn = _finishedRuns.Count == 0 ? _startSpawn : _roomBSpawn;
+		_player.ResetForRespawn(spawn, _spawnYaw);
+		for (int i = 0; i < _ghosts.Count; i++)
+		{
+			_ghosts[i].StartReplay(_finishedRuns[i]);
+		}
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		_player._loopManager = this;
+
 		_countdownLabel = new Label
 		{
 			Position = new Vector2(30, 30),
@@ -63,17 +108,36 @@ public partial class LoopManager : Node
 	// Called every frame. 'delta' is the elapsed time in seconds since the previous frame.
 	public override void _PhysicsProcess(double delta)
 	{
-		if (_player.InputLocked) return;
-		
 		if (Input.IsActionJustPressed("restart"))
 		{
 			GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
 			return;
 		}
 
+		if (_loopLimitReached) return;
+
+		if (_isCaught)
+		{
+			_freezeTimeRemaining -= delta;
+			if (_freezeTimeRemaining <= 0)
+			{
+				_isCaught = false;
+				RestartCurrentLoop();
+			}
+			return;
+		}
+
+		if (_player.InputLocked) return;
+
 		foreach (Ghost ghost in _ghosts)
 		{
-			GD.Print(ghost.CanSee(_player));
+			// GD.Print(ghost.CanSee(_player));
+
+			if (ghost.CanSee(_player))
+			{
+				FreezePlayer();
+				return;
+			}
 		}
 
 		_currentRun.Add(_player.TakeSnapshot());

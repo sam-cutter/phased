@@ -2,7 +2,7 @@ using Godot;
 
 public partial class Goal : Area3D
 {
-	[Export] public CentredOverlay Overlay;
+	// [Export] private SuccessScreen _successScreen;
 
 	private bool _reached;
 
@@ -14,9 +14,11 @@ public partial class Goal : Area3D
 	private void OnBodyEntered(Node3D body)
 	{
 		if (_reached || body is not Player player) return;
+
 		_reached = true;
 
 		player.LockInput();
-		Overlay?.SetVisible(true);
+		
+		// _successScreen?.SetVisible(true);
 	}
 }

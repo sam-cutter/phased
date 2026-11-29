@@ -4,6 +4,7 @@ using System.Collections.Generic;
 public partial class Ghost : CharacterBody3D
 {
 	[Export] private Torch _torch;
+	public LoopManager _loopManager;
 
 	private uint _collisionLayer = 1u;
 	
@@ -14,6 +15,10 @@ public partial class Ghost : CharacterBody3D
 	{
 		_snapshots = snapshots;
 		_snapshotIndex = 0;
+		if (_snapshots.Count > 0)
+		{
+			ApplySnapshot(_snapshots[0]);
+		}
 	}
 
 	public void ApplySnapshot(PlayerSnapshot snapshot)
@@ -40,6 +45,8 @@ public partial class Ghost : CharacterBody3D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (_loopManager?._isCaught == true) return;
+
 		if (_snapshots == null || _snapshotIndex >= _snapshots.Count) return;
 
 		ApplySnapshot(_snapshots[_snapshotIndex]);
