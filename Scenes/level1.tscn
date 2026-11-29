@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cllpomd4vtjqt" path="res://Scenes/pressure_plate.tscn" id="2_c5erv"]
 [ext_resource type="Script" uid="uid://v43o7u2nyey3" path="res://Scripts/Door.cs" id="2_lyd6k"]
 [ext_resource type="Material" uid="uid://t5e1opb1bsyb" path="res://box_mat.tres" id="2_y4dr7"]
+[ext_resource type="PackedScene" uid="uid://sq1xtc78t8fo" path="res://Scenes/goal.tscn" id="4_2a60c"]
+[ext_resource type="PackedScene" uid="uid://dsqf68firrjlb" path="res://Scenes/centred_overlay.tscn" id="6_4iphx"]
 [ext_resource type="PackedScene" uid="uid://c2o12d5bbcyf3" path="res://Scenes/ghost.tscn" id="4_lyd6k"]
 [ext_resource type="PackedScene" uid="uid://srdm1tko4ubm" path="res://Scenes/loop_manager.tscn" id="5_y4dr7"]
 
@@ -106,21 +108,6 @@ operation = 2
 size = Vector3(2.8, 2.8, 0.2)
 material = ExtResource("2_y4dr7")
 
-[node name="RoomB" type="CSGBox3D" parent="." unique_id=1306956321]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 20)
-use_collision = true
-size = Vector3(10, 3, 10)
-material = ExtResource("2_y4dr7")
-
-[node name="Hollow" type="CSGBox3D" parent="RoomB" unique_id=922837740]
-operation = 2
-size = Vector3(9.6, 2.8, 9.6)
-
-[node name="Exit" type="CSGBox3D" parent="RoomB" unique_id=1480410028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
-operation = 2
-size = Vector3(0.2, 2.8, 2.8)
-
 [node name="RoomP" type="CSGBox3D" parent="." unique_id=1762077917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40)
 use_collision = true
@@ -147,6 +134,9 @@ use_collision = true
 size = Vector3(10, 3, 10)
 material = ExtResource("2_y4dr7")
 
+[node name="Goal" parent="RoomE" unique_id=2061512922 node_paths=PackedStringArray("Overlay") instance=ExtResource("4_2a60c")]
+Overlay = NodePath("../../CanvasLayer")
+
 [node name="Hollow" type="CSGBox3D" parent="RoomE" unique_id=1482373401]
 operation = 2
 size = Vector3(9.6, 2.8, 9.6)
@@ -159,6 +149,25 @@ size = Vector3(0.2, 2.8, 2.8)
 material = ExtResource("2_y4dr7")
 script = ExtResource("2_lyd6k")
 
+[node name="RoomB" type="CSGBox3D" parent="." unique_id=82796476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 20)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("2_y4dr7")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomB" unique_id=672418303]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("2_y4dr7")
+
+[node name="Exit" type="CSGBox3D" parent="RoomB" unique_id=154307228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("2_y4dr7")
+
+[node name="CanvasLayer" parent="." unique_id=607212544 instance=ExtResource("6_4iphx")]
+label = "DESYNC SUCCESSFUL"
 [node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_player") instance=ExtResource("5_y4dr7")]
 _player = NodePath("../Player")
 _ghostScene = ExtResource("4_lyd6k")
