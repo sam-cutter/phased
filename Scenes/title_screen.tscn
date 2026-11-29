@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://ccuftrdkq5pyv"]
 
 [ext_resource type="Script" uid="uid://cvxfx82r54ko7" path="res://Scripts/TitleScreen.cs" id="1_klylv"]
-[ext_resource type="PackedScene" uid="uid://cjllnc5a6fwjc" path="res://Scenes/tutorial.tscn" id="2_p3fck"]
-[ext_resource type="PackedScene" uid="uid://b7l8u450yovn" path="res://Scenes/level2.tscn" id="3_4gxqj"]
+[ext_resource type="PackedScene" uid="uid://c468kcrlpod8n" path="res://Scenes/level1.tscn" id="2_p3fck"]
+[ext_resource type="PackedScene" uid="uid://b7l8u450yovn" path="res://Scenes/level3.tscn" id="3_4gxqj"]
+[ext_resource type="PackedScene" path="res://Scenes/level2.tscn" id="4_level2"]
 
-[node name="TitleScreen" type="Control" unique_id=2109726374 node_paths=PackedStringArray("_tutorialButton", "_alanButton", "_exitButton")]
+[node name="TitleScreen" type="Control" unique_id=2109726374 node_paths=PackedStringArray("_tutorialButton", "_level2Button", "_alanButton", "_exitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,9 +14,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_klylv")
 _tutorialButton = NodePath("CenterContainer/VBoxContainer/PlayButtons/TutorialButton")
+_level2Button = NodePath("CenterContainer/VBoxContainer/PlayButtons/Level2Button")
 _alanButton = NodePath("CenterContainer/VBoxContainer/PlayButtons/AlanButton")
 _exitButton = NodePath("CenterContainer/VBoxContainer/CenterContainer/ExitButton")
 _tutorialScene = ExtResource("2_p3fck")
+_level2Scene = ExtResource("4_level2")
 _alan = ExtResource("3_4gxqj")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=28829724]
@@ -70,6 +73,10 @@ theme_override_constants/separation = 27
 [node name="TutorialButton" type="Button" parent="CenterContainer/VBoxContainer/PlayButtons" unique_id=929452042]
 layout_mode = 2
 text = "TUTORIAL"
+
+[node name="Level2Button" type="Button" parent="CenterContainer/VBoxContainer/PlayButtons"]
+layout_mode = 2
+text = "LEVEL 2"
 
 [node name="AlanButton" type="Button" parent="CenterContainer/VBoxContainer/PlayButtons" unique_id=829483433]
 layout_mode = 2
