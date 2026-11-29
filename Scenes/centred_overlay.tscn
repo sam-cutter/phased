@@ -20,9 +20,11 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=420613033]
 layout_mode = 2
+theme_override_font_sizes/font_size = 50
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2001803884]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Continue"
