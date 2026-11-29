@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cvxfx82r54ko7" path="res://Scripts/TitleScreen.cs" id="1_klylv"]
 [ext_resource type="PackedScene" uid="uid://cjllnc5a6fwjc" path="res://Scenes/tutorial.tscn" id="2_p3fck"]
+[ext_resource type="PackedScene" uid="uid://b7l8u450yovn" path="res://Scenes/level2.tscn" id="3_4gxqj"]
 
-[node name="TitleScreen" type="Control" unique_id=2109726374 node_paths=PackedStringArray("_tutorialButton", "_hauntedHouseButton", "_exitButton")]
+[node name="TitleScreen" type="Control" unique_id=2109726374 node_paths=PackedStringArray("_tutorialButton", "_alanButton", "_exitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,9 +13,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_klylv")
 _tutorialButton = NodePath("CenterContainer/VBoxContainer/PlayButtons/TutorialButton")
-_hauntedHouseButton = NodePath("CenterContainer/VBoxContainer/PlayButtons/HauntedHouseButton")
+_alanButton = NodePath("CenterContainer/VBoxContainer/PlayButtons/AlanButton")
 _exitButton = NodePath("CenterContainer/VBoxContainer/CenterContainer/ExitButton")
 _tutorialScene = ExtResource("2_p3fck")
+_alan = ExtResource("3_4gxqj")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=28829724]
 layout_mode = 1
@@ -69,10 +71,9 @@ theme_override_constants/separation = 27
 layout_mode = 2
 text = "TUTORIAL"
 
-[node name="HauntedHouseButton" type="Button" parent="CenterContainer/VBoxContainer/PlayButtons" unique_id=829483433]
+[node name="AlanButton" type="Button" parent="CenterContainer/VBoxContainer/PlayButtons" unique_id=829483433]
 layout_mode = 2
-disabled = true
-text = "HAUNTED HOUSE"
+text = "ALAN"
 
 [node name="Gap2" type="Control" parent="CenterContainer/VBoxContainer" unique_id=845978973]
 custom_minimum_size = Vector2(0, 5)
