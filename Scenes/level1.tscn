@@ -5,9 +5,9 @@
 [ext_resource type="Script" uid="uid://v43o7u2nyey3" path="res://Scripts/Door.cs" id="2_lyd6k"]
 [ext_resource type="Material" uid="uid://t5e1opb1bsyb" path="res://box_mat.tres" id="2_y4dr7"]
 [ext_resource type="PackedScene" uid="uid://sq1xtc78t8fo" path="res://Scenes/goal.tscn" id="4_2a60c"]
-[ext_resource type="PackedScene" uid="uid://dsqf68firrjlb" path="res://Scenes/centred_overlay.tscn" id="6_4iphx"]
 [ext_resource type="PackedScene" uid="uid://c2o12d5bbcyf3" path="res://Scenes/ghost.tscn" id="4_lyd6k"]
 [ext_resource type="PackedScene" uid="uid://srdm1tko4ubm" path="res://Scenes/loop_manager.tscn" id="5_y4dr7"]
+[ext_resource type="PackedScene" uid="uid://dsqf68firrjlb" path="res://Scenes/centred_overlay.tscn" id="6_4iphx"]
 
 [node name="Level1" type="Node3D" unique_id=907911428]
 
@@ -168,6 +168,7 @@ material = ExtResource("2_y4dr7")
 
 [node name="CanvasLayer" parent="." unique_id=607212544 instance=ExtResource("6_4iphx")]
 label = "DESYNC SUCCESSFUL"
+
 [node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_player") instance=ExtResource("5_y4dr7")]
 _player = NodePath("../Player")
 _ghostScene = ExtResource("4_lyd6k")

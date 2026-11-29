@@ -61,10 +61,6 @@ restart={
 ]
 }
 
-[layer_names]
-
-3d_physics/layer_2="Walls"
-
 [physics]
 
 3d/physics_engine="Jolt Physics"
