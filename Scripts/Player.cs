@@ -17,6 +17,7 @@ public partial class Player : CharacterBody3D
 	[Export] private float _bobFrequency = 3.5f;
 	[Export] private float _bobAmplitude = 0.03f;
 	private double _bobTime = 0;
+	public LoopManager _loopManager;
 
 	public void ResetForRespawn(Vector3 position, float yaw)
 	{
@@ -37,6 +38,8 @@ public partial class Player : CharacterBody3D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (_loopManager?._isCaught == true) return;
+
 		Vector2 input = InputLocked ? Vector2.Zero : Input.GetVector("move_left", "move_right", "move_forward", "move_back");
 		Vector3 direction = new(input.X, 0, input.Y);
 
@@ -61,6 +64,8 @@ public partial class Player : CharacterBody3D
 
 	public override void _Input(InputEvent @event)
 	{
+		if (_loopManager?._isCaught == true) return;
+
 		if (InputLocked) return;
 		if (@event is InputEventMouseMotion motion)
 		{
