@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ctqelmh5wcnwi"]
+
+[node name="Corridor" type="CSGBox3D" unique_id=1570283028]
+use_collision = true
+size = Vector3(3, 3, 30)
+
+[node name="Hollow" type="CSGBox3D" parent="." unique_id=1793821094]
+operation = 2
+size = Vector3(2.8, 2.8, 30)
