@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://b7l8u450yovn"]
+
+[ext_resource type="PackedScene" uid="uid://day16fdri82v8" path="res://Scenes/player.tscn" id="1_mhlpv"]
+[ext_resource type="Material" uid="uid://t5e1opb1bsyb" path="res://box_mat.tres" id="2_ng020"]
+[ext_resource type="PackedScene" uid="uid://bpfrxcaqxervw" path="res://Scenes/weighted_pressure_plate.tscn" id="3_ng020"]
+[ext_resource type="PackedScene" uid="uid://cllpomd4vtjqt" path="res://Scenes/pressure_plate.tscn" id="3_vn2uo"]
+[ext_resource type="PackedScene" uid="uid://sq1xtc78t8fo" path="res://Scenes/goal.tscn" id="4_mtqcm"]
+[ext_resource type="Script" uid="uid://v43o7u2nyey3" path="res://Scripts/Door.cs" id="5_mmf1u"]
+[ext_resource type="PackedScene" uid="uid://dsqf68firrjlb" path="res://Scenes/centred_overlay.tscn" id="6_vn460"]
+[ext_resource type="PackedScene" uid="uid://srdm1tko4ubm" path="res://Scenes/loop_manager.tscn" id="7_r8hce"]
+[ext_resource type="PackedScene" uid="uid://c2o12d5bbcyf3" path="res://Scenes/ghost.tscn" id="8_ca0bt"]
+[ext_resource type="Script" uid="uid://dtr5g8h1dx3vf" path="res://Scripts/Level.cs" id="9_level"]
+[ext_resource type="PackedScene" uid="uid://c7x8mvvla5jgp" path="res://Scenes/pause_screen.tscn" id="10_pause"]
+
+[node name="Level2" type="Node3D" unique_id=907911428]
+script = ExtResource("9_level")
+
+[node name="Player" parent="." unique_id=418453552 instance=ExtResource("1_mhlpv")]
+
+[node name="Corridor1A" type="CSGBox3D" parent="." unique_id=2096598111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+use_collision = true
+size = Vector3(3, 3, 10)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="Corridor1A" unique_id=1598344247]
+operation = 2
+size = Vector3(2.8, 2.8, 10)
+material = ExtResource("2_ng020")
+
+[node name="CorridorAB" type="CSGBox3D" parent="." unique_id=2085625372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+use_collision = true
+size = Vector3(10, 3, 3)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="CorridorAB" unique_id=1589646307]
+operation = 2
+size = Vector3(10, 2.8, 2.8)
+material = ExtResource("2_ng020")
+
+[node name="Corridor1E" type="CSGBox3D" parent="." unique_id=1694032695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+use_collision = true
+size = Vector3(3, 3, 10)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="Corridor1E" unique_id=291747754]
+operation = 2
+size = Vector3(2.8, 2.8, 10)
+material = ExtResource("2_ng020")
+
+[node name="Corridor2A" type="CSGBox3D" parent="." unique_id=1629568798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+use_collision = true
+size = Vector3(10, 3, 3)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="Corridor2A" unique_id=373292381]
+operation = 2
+size = Vector3(10, 2.8, 2.8)
+material = ExtResource("2_ng020")
+
+[node name="Corridor1Q" type="CSGBox3D" parent="." unique_id=2056439071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -20)
+use_collision = true
+size = Vector3(10, 3, 3)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="Corridor1Q" unique_id=852204760]
+operation = 2
+size = Vector3(10, 2.8, 2.8)
+material = ExtResource("2_ng020")
+
+[node name="Corridor2Q" type="CSGBox3D" parent="." unique_id=1637612605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -10)
+use_collision = true
+size = Vector3(3, 3, 10)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="Corridor2Q" unique_id=951159443]
+operation = 2
+size = Vector3(2.8, 2.8, 10)
+material = ExtResource("2_ng020")
+
+[node name="RoomA" type="CSGBox3D" parent="." unique_id=826010124]
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomA" unique_id=166155817]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("2_ng020")
+
+[node name="Exit" type="CSGBox3D" parent="RoomA" unique_id=981061368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("2_ng020")
+
+[node name="Exit2" type="CSGBox3D" parent="RoomA" unique_id=867763489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("2_ng020")
+
+[node name="Exit3" type="CSGBox3D" parent="RoomA" unique_id=1300102081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("2_ng020")
+
+[node name="WeightedPressurePlate" parent="RoomA" unique_id=2068470818 node_paths=PackedStringArray("Doors") instance=ExtResource("3_ng020")]
+Doors = [NodePath("../../RoomE/DoorP"), NodePath("../../Room2/DoorP")]
+Duration = 5
+
+[node name="RoomB" type="CSGBox3D" parent="." unique_id=1925956053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomB" unique_id=389895502]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("2_ng020")
+
+[node name="DoorQ" type="CSGBox3D" parent="RoomB" unique_id=2112444620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("2_ng020")
+script = ExtResource("5_mmf1u")
+
+[node name="Room1" type="CSGBox3D" parent="." unique_id=1225677029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="Room1" unique_id=1640096610]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("2_ng020")
+
+[node name="Exit" type="CSGBox3D" parent="Room1" unique_id=665351683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("2_ng020")
+
+[node name="Exit2" type="CSGBox3D" parent="Room1" unique_id=625876644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("2_ng020")
+
+[node name="Exit3" type="CSGBox3D" parent="Room1" unique_id=89999467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("2_ng020")
+
+[node name="Room2" type="CSGBox3D" parent="." unique_id=1249452295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="Room2" unique_id=665078921]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("2_ng020")
+
+[node name="DoorP" type="CSGBox3D" parent="Room2" unique_id=1821962989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("2_ng020")
+script = ExtResource("5_mmf1u")
+
+[node name="Exit2" type="CSGBox3D" parent="Room2" unique_id=1759084547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("2_ng020")
+
+[node name="RoomQ" type="CSGBox3D" parent="." unique_id=894461188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -20)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomQ" unique_id=891757353]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("2_ng020")
+
+[node name="Exit" type="CSGBox3D" parent="RoomQ" unique_id=1839796874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("2_ng020")
+
+[node name="Exit2" type="CSGBox3D" parent="RoomQ" unique_id=1086219046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("2_ng020")
+
+[node name="PressurePlate" parent="RoomQ" unique_id=1964993455 node_paths=PackedStringArray("Doors") instance=ExtResource("3_vn2uo")]
+Doors = [NodePath("../../RoomB/DoorQ")]
+
+[node name="RoomE" type="CSGBox3D" parent="." unique_id=96212031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("2_ng020")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomE" unique_id=1053101047]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("2_ng020")
+
+[node name="DoorP" type="CSGBox3D" parent="RoomE" unique_id=1213234463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("2_ng020")
+script = ExtResource("5_mmf1u")
+
+[node name="Goal" parent="RoomE" unique_id=532747792 node_paths=PackedStringArray("Overlay") instance=ExtResource("4_mtqcm")]
+Overlay = NodePath("../../CanvasLayer")
+
+[node name="CanvasLayer" parent="." unique_id=607212544 instance=ExtResource("6_vn460")]
+label = "DESYNC SUCCESSFUL"
+
+[node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_player") instance=ExtResource("7_r8hce")]
+_loopDurationSeconds = 30.0
+_roomBSpawn = Vector3(-20, 0, 0)
+_player = NodePath("../Player")
+_ghostScene = ExtResource("8_ca0bt")
+
+[node name="PauseScreen" parent="." instance=ExtResource("10_pause")]
