@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c2o12d5bbcyf3"]
+
+[ext_resource type="Script" uid="uid://brjx2n8yymhcn" path="res://Ghost.cs" id="1_6attn"]
+[ext_resource type="PackedScene" uid="uid://bvvn5t8hcvbxx" path="res://torch.tscn" id="1_v5pp4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wp5od"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_k56px"]
+
+[node name="Ghost" type="CharacterBody3D" unique_id=1761775875]
+script = ExtResource("1_6attn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=856480842]
+shape = SubResource("CapsuleShape3D_wp5od")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1386723229]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1263652961]
+mesh = SubResource("CapsuleMesh_k56px")
+
+[node name="Torch" parent="." unique_id=1263560213 instance=ExtResource("1_v5pp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
