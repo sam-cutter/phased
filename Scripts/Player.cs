@@ -33,7 +33,6 @@ public partial class Player : CharacterBody3D
 	public void LockInput()
 	{
 		InputLocked = true;
-		Input.MouseMode = Input.MouseModeEnum.Confined;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -69,9 +68,6 @@ public partial class Player : CharacterBody3D
 		if (InputLocked) return;
 		if (@event is InputEventMouseMotion motion)
 		{
-			// If the mouse is not currently captured and is visible, ignore
-			if (Input.MouseMode != Input.MouseModeEnum.Captured) return;
-
 			// Rotate the entire `Player` node
 			RotateY(-motion.Relative.X * _horizontalSensitivity);
 
@@ -79,23 +75,6 @@ public partial class Player : CharacterBody3D
 			_camera.RotateX(-motion.Relative.Y * _verticalSensitivity);
 			_camera.Rotation = new(Mathf.Clamp(_camera.Rotation.X, Mathf.DegToRad(-85), Mathf.DegToRad(85)), 0, 0);
 		}
-		if (@event.IsActionPressed("ui_cancel"))
-		{
-			// If we want to stop controlling the player, make the mouse visible
-			Input.MouseMode = Input.MouseModeEnum.Visible;
-		}
-		if (@event is InputEventMouseButton)
-		{
-			if (Input.MouseMode != Input.MouseModeEnum.Visible) return;
-
-			// If we want to control the player again, make the mouse invisible
-			Input.MouseMode = Input.MouseModeEnum.Captured;
-		}
-	}
-
-	public override void _Ready()
-	{
-		Input.MouseMode = Input.MouseModeEnum.Captured;
 	}
 }
 
