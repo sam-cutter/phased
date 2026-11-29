@@ -3,13 +3,15 @@ using System.Collections.Generic;
 
 public partial class LoopManager : Node
 {
-	private const double _loopDurationSeconds = 5; // set to 5 for testing
+	private const double _loopDurationSeconds = 15;
 	private static readonly Vector3 _startSpawn = new(0, 0, 0);
 	private static readonly Vector3 _roomBSpawn = new(-25, 0, 40);
 
 	[Export] private Player _player;
+	[Export] private PackedScene _ghostScene;
 
 	private readonly List<List<PlayerSnapshot>> _finishedRuns = new();
+	private readonly List<Ghost> _ghosts = new();
 
 	private List<PlayerSnapshot> _currentRun;
 	private double _elapsedSeconds;
@@ -22,6 +24,14 @@ public partial class LoopManager : Node
 		_currentRun = new List<PlayerSnapshot>();
 		_elapsedSeconds = 0;
 		_player.ResetForRespawn(_roomBSpawn, _spawnYaw);
+		Ghost ghost = _ghostScene.Instantiate<Ghost>();
+		GetParent().AddChild(ghost);
+		_ghosts.Add(ghost);
+
+		for (int i = 0; i < _ghosts.Count; i++)
+		{
+			_ghosts[i].StartReplay(_finishedRuns[i]);
+		}
 	}
 
 	// Called when the node enters the scene tree for the first time.
