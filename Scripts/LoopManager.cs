@@ -35,6 +35,7 @@ public partial class LoopManager : Node
 	// Called every frame. 'delta' is the elapsed time in seconds since the previous frame.
 	public override void _PhysicsProcess(double delta)
 	{
+		if (_player.InputLocked) return;
 		_currentRun.Add(_player.TakeSnapshot());
 		_elapsedSeconds += delta;
 		if (_elapsedSeconds >= _loopDurationSeconds)

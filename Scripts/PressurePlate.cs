@@ -2,7 +2,6 @@ using Godot;
 
 public partial class PressurePlate : Area3D
 {
-	// Assigned per instance, in each level
 	[Export] public Godot.Collections.Array<Door> Doors = new();
 	[Export] public MeshInstance3D PlateMesh;
 	[Export] public float PressDepth = 0.1f;

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://sq1xtc78t8fo"]
+
+[ext_resource type="Script" uid="uid://cw7ijq48j6mi7" path="res://Scripts/Goal.cs" id="1_6k3qi"]
+[ext_resource type="Material" uid="uid://bd53p7fgp42bf" path="res://goal_mat.tres" id="2_0qle8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wahxq"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rgjm2"]
+size = Vector3(2, 0.1, 2)
+
+[node name="Goal" type="Area3D" unique_id=2068470818]
+script = ExtResource("1_6k3qi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=177598870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_wahxq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=650370708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0)
+material_override = ExtResource("2_0qle8")
+mesh = SubResource("BoxMesh_rgjm2")

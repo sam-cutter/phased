@@ -24,9 +24,16 @@ public partial class Player : CharacterBody3D
 
 	public PlayerSnapshot TakeSnapshot() => new(GlobalPosition, GlobalRotation.Y, _camera.Rotation.X, _torch.GlobalTransform.Basis.GetRotationQuaternion());
 
+	public bool InputLocked { get; private set; }
+	public void LockInput()
+	{
+		InputLocked = true;
+		Input.MouseMode = Input.MouseModeEnum.Confined;
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
-		Vector2 input = Input.GetVector("move_left", "move_right", "move_forward", "move_back");
+		Vector2 input = InputLocked ? Vector2.Zero : Input.GetVector("move_left", "move_right", "move_forward", "move_back");
 		Vector3 direction = new(input.X, 0, input.Y);
 
 		// The velocity we would move at if the key presses translated directly into velocity changes
@@ -44,6 +51,7 @@ public partial class Player : CharacterBody3D
 
 	public override void _Input(InputEvent @event)
 	{
+		if (InputLocked) return;
 		if (@event is InputEventMouseMotion motion)
 		{
 			// If the mouse is not currently captured and is visible, ignore
