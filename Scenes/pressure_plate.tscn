@@ -9,6 +9,7 @@ size = Vector3(2, 2, 2)
 size = Vector3(2, 0.1, 2)
 
 [node name="PressurePlate" type="Area3D" unique_id=2068470818 node_paths=PackedStringArray("PlateMesh")]
+collision_mask = 6
 script = ExtResource("1_6dsqy")
 PlateMesh = NodePath("MeshInstance3D")
 

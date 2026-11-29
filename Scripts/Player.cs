@@ -2,7 +2,7 @@ using Godot;
 
 public partial class Player : CharacterBody3D
 {
-	[Export] private float _speed = 3.0f;
+	[Export] private float _speed = 5.0f;
 	[Export] private float _acceleration = 40f;
 	[Export] private float _deceleration = 30f;
 

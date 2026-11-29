@@ -4,6 +4,8 @@ using System.Collections.Generic;
 public partial class Ghost : CharacterBody3D
 {
 	[Export] private Torch _torch;
+
+	private uint _collisionLayer = 1u;
 	
 	private List<PlayerSnapshot> _snapshots;
 	private int _snapshotIndex;
@@ -22,7 +24,7 @@ public partial class Ghost : CharacterBody3D
 	}
 
 	public bool CanSee(Player player) {
-		Vector3 toPlayer = player.GlobalPosition - GlobalPosition;
+		Vector3 toPlayer = player.GlobalPosition - _torch.GlobalPosition;
 
 		if (toPlayer.Length() > _torch.Light.SpotRange) return false;
 
@@ -30,7 +32,10 @@ public partial class Ghost : CharacterBody3D
 
 		if (forward.Dot(toPlayer.Normalized()) < Mathf.Cos(Mathf.DegToRad(_torch.Light.SpotAngle / 2))) return false;
 
-		return true;
+		PhysicsDirectSpaceState3D state = GetWorld3D().DirectSpaceState;
+		PhysicsRayQueryParameters3D query = PhysicsRayQueryParameters3D.Create(_torch.GlobalPosition, player.GlobalPosition, _collisionLayer);
+
+		return state.IntersectRay(query).Count == 0;
 	}
 
 	public override void _PhysicsProcess(double delta)
