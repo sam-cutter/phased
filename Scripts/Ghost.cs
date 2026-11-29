@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 public partial class Ghost : CharacterBody3D
 {
-	[Export] private Node3D _torch;
+	[Export] private Torch _torch;
+	
 	private List<PlayerSnapshot> _snapshots;
 	private int _snapshotIndex;
 
@@ -18,6 +19,18 @@ public partial class Ghost : CharacterBody3D
 		GlobalPosition = snapshot.Position;
 		GlobalRotation = new(0, snapshot.Yaw, 0);
 		_torch.GlobalRotation = snapshot.TorchRotation.GetEuler();
+	}
+
+	public bool CanSee(Player player) {
+		Vector3 toPlayer = player.GlobalPosition - GlobalPosition;
+
+		if (toPlayer.Length() > _torch.Light.SpotRange) return false;
+
+		Vector3 forward = -GlobalTransform.Basis.Z.Normalized();
+
+		if (forward.Dot(toPlayer.Normalized()) < Mathf.Cos(Mathf.DegToRad(_torch.Light.SpotAngle / 2))) return false;
+
+		return true;
 	}
 
 	public override void _PhysicsProcess(double delta)

@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://bvvn5t8hcvbxx"]
 
+[ext_resource type="Script" uid="uid://be50f6212asb4" path="res://Scripts/Torch.cs" id="1_wced7"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_5w7kb"]
 
-[node name="Torch" type="Node3D" unique_id=1263560213]
+[node name="Torch" type="Node3D" unique_id=1263560213 node_paths=PackedStringArray("Light")]
+script = ExtResource("1_wced7")
+Light = NodePath("SpotLight3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1262580416]
 transform = Transform3D(0.1, 0, 0, 0, -6.5567085e-09, -0.1, 0, 0.15, -4.371139e-09, 0, 0, 0)
