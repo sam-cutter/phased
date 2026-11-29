@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgntebcxfd3b7"]
 
-[ext_resource type="PackedScene" uid="uid://day16fdri82v8" path="res://player.tscn" id="1_jstla"]
-[ext_resource type="Script" uid="uid://de3ghce0fqllq" path="res://LoopManager.cs" id="2_ldggn"]
+[ext_resource type="PackedScene" uid="uid://day16fdri82v8" path="res://Scenes/player.tscn" id="1_jstla"]
+[ext_resource type="Script" uid="uid://de3ghce0fqllq" path="res://Scripts/LoopManager.cs" id="2_ldggn"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_aqe1g"]
 
