@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://c7x8mvvla5jgp"]
 
 [ext_resource type="Script" uid="uid://cin27sfehr2g2" path="res://Scripts/PauseScreen.cs" id="1_xub4q"]
-[ext_resource type="PackedScene" uid="uid://ccuftrdkq5pyv" path="res://Scenes/title_screen.tscn" id="2_8py1w"]
 
 [node name="PauseScreen" type="CanvasLayer" unique_id=837245650 node_paths=PackedStringArray("_resumeButton", "_restartButton", "_titleScreenButton")]
+process_mode = 3
+layer = 10
 visible = false
 script = ExtResource("1_xub4q")
 _resumeButton = NodePath("Control/CenterContainer/VBoxContainer/ResumeButton")
 _restartButton = NodePath("Control/CenterContainer/VBoxContainer/RestartButton")
 _titleScreenButton = NodePath("Control/CenterContainer/VBoxContainer/TitleScreenButton")
-_titleScreen = ExtResource("2_8py1w")
 
 [node name="Control" type="Control" parent="." unique_id=1989413851]
 process_mode = 3

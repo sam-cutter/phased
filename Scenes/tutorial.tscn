@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://sq1xtc78t8fo" path="res://Scenes/goal.tscn" id="4_2a60c"]
 [ext_resource type="PackedScene" uid="uid://c2o12d5bbcyf3" path="res://Scenes/ghost.tscn" id="4_lyd6k"]
 [ext_resource type="PackedScene" uid="uid://srdm1tko4ubm" path="res://Scenes/loop_manager.tscn" id="5_y4dr7"]
+[ext_resource type="PackedScene" uid="uid://c7x8mvvla5jgp" path="res://Scenes/pause_screen.tscn" id="6_pause"]
+[ext_resource type="PackedScene" uid="uid://dsqf68firrjlb" path="res://Scenes/centred_overlay.tscn" id="7_success"]
 
 [node name="Tutorial" type="Node3D" unique_id=907911428]
 script = ExtResource("1_on4kn")
@@ -135,7 +137,8 @@ use_collision = true
 size = Vector3(10, 3, 10)
 material = ExtResource("2_y4dr7")
 
-[node name="Goal" parent="RoomE" unique_id=2061512922 instance=ExtResource("4_2a60c")]
+[node name="Goal" parent="RoomE" unique_id=2061512922 node_paths=PackedStringArray("Overlay") instance=ExtResource("4_2a60c")]
+Overlay = NodePath("../../SuccessScreen")
 
 [node name="Hollow" type="CSGBox3D" parent="RoomE" unique_id=1482373401]
 operation = 2
@@ -169,3 +172,8 @@ material = ExtResource("2_y4dr7")
 [node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_player") instance=ExtResource("5_y4dr7")]
 _player = NodePath("../Player")
 _ghostScene = ExtResource("4_lyd6k")
+
+[node name="PauseScreen" parent="." instance=ExtResource("6_pause")]
+
+[node name="SuccessScreen" parent="." instance=ExtResource("7_success")]
+label = "DESYNC SUCCESSFUL"
