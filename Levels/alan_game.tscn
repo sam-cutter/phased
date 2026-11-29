@@ -13,7 +13,7 @@
 
 [node name="AlanGame" type="Node3D" unique_id=907911428]
 script = ExtResource("9_level")
-SpawnCoordinates = Array[Vector2]([Vector2(0, 0), Vector2(-15, 20)])
+SpawnCoordinates = Array[Vector2]([Vector2(0, 0), Vector2(-20, 0)])
 LoopDurationSeconds = 30.0
 
 [node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_level", "_player") instance=ExtResource("7_r8hce")]

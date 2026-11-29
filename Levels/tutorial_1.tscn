@@ -9,6 +9,9 @@
 [ext_resource type="Material" uid="uid://t5e1opb1bsyb" path="res://box_mat.tres" id="5_hc5y7"]
 [ext_resource type="Script" uid="uid://v43o7u2nyey3" path="res://Scripts/Door.cs" id="6_apahf"]
 [ext_resource type="PackedScene" uid="uid://bpfrxcaqxervw" path="res://Scenes/weighted_pressure_plate.tscn" id="9_vhw41"]
+[ext_resource type="PackedScene" uid="uid://ctqelmh5wcnwi" path="res://Scenes/corridor.tscn" id="10_hc5y7"]
+[ext_resource type="PackedScene" uid="uid://sq1xtc78t8fo" path="res://Scenes/goal.tscn" id="11_apahf"]
+[ext_resource type="PackedScene" path="res://Scenes/centred_overlay.tscn" id="12_sjei0"]
 
 [node name="Tutorial1" type="Node3D" unique_id=1729998312]
 script = ExtResource("1_0q7ef")
@@ -22,6 +25,9 @@ _player = NodePath("../Player")
 [node name="Player" parent="." unique_id=418453552 instance=ExtResource("2_np6cu")]
 
 [node name="PauseScreen" parent="." unique_id=837245650 instance=ExtResource("4_hc5y7")]
+
+[node name="CanvasLayer" parent="." unique_id=607212544 instance=ExtResource("12_sjei0")]
+label = "DESYNC SUCCESSFUL"
 
 [node name="Room" parent="." unique_id=885725912 instance=ExtResource("2_h4wlr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24800134, -0.24274206, 0.030001163)
@@ -49,3 +55,14 @@ operation = 2
 size = Vector3(0.2, 2.8, 2.8)
 material = ExtResource("5_hc5y7")
 script = ExtResource("6_apahf")
+
+[node name="Corridor" parent="." unique_id=1570283028 instance=ExtResource("10_hc5y7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.25, 6)
+size = Vector3(3, 3, 2)
+material = ExtResource("5_hc5y7")
+
+[node name="Room2" parent="." unique_id=932259364 instance=ExtResource("2_h4wlr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.25, -0.25, 12)
+
+[node name="Goal" parent="Room2" unique_id=2098700912 node_paths=PackedStringArray("Overlay") instance=ExtResource("11_apahf")]
+Overlay = NodePath("../../CanvasLayer")
