@@ -1,7 +1,7 @@
 # PHASED
 <p align="center">
-  <img src="./images/seen.png" alt="Getting detected by your past self" width="300" />
-  <img src="./images/tutorial.png" alt="The first tutorial scene" width="300" />
+  <img src="./images/seen.jpg" alt="Getting detected by your past self" height="200" />
+  <img src="./images/tutorial.jpg" alt="The first tutorial scene" height="200" />
 </p>
 
 Our [CamHack](https://camhack.org/) 2026 project, on the theme "out of sync".
