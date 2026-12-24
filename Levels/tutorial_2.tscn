@@ -13,7 +13,7 @@
 [node name="Tutorial2" type="Node3D" unique_id=907911428]
 script = ExtResource("1_7gpi1")
 SpawnCoordinates = Array[Vector2]([Vector2(0, 0), Vector2(-15, 20)])
-LoopDurationSeconds = 30.0
+LoopDurationSeconds = 60.0
 
 [node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_level", "_player") instance=ExtResource("5_y4dr7")]
 _level = NodePath("..")

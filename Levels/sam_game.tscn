@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://duwttflc50msb"]
+
+[ext_resource type="Script" uid="uid://dtr5g8h1dx3vf" path="res://Scripts/Level.cs" id="1_4wc82"]
+[ext_resource type="PackedScene" uid="uid://srdm1tko4ubm" path="res://Scenes/loop_manager.tscn" id="1_b4ub1"]
+[ext_resource type="PackedScene" uid="uid://day16fdri82v8" path="res://Scenes/player.tscn" id="2_7gtrs"]
+[ext_resource type="PackedScene" uid="uid://c7x8mvvla5jgp" path="res://Scenes/pause_screen.tscn" id="3_v4b3g"]
+[ext_resource type="PackedScene" path="res://Scenes/centred_overlay.tscn" id="4_gyjvf"]
+[ext_resource type="Material" uid="uid://t5e1opb1bsyb" path="res://box_mat.tres" id="5_v4b3g"]
+[ext_resource type="Script" uid="uid://v43o7u2nyey3" path="res://Scripts/Door.cs" id="7_gyjvf"]
+[ext_resource type="PackedScene" uid="uid://cllpomd4vtjqt" path="res://Scenes/pressure_plate.tscn" id="8_xuj6m"]
+[ext_resource type="PackedScene" uid="uid://sq1xtc78t8fo" path="res://Scenes/goal.tscn" id="9_25n7a"]
+
+[node name="SamGame" type="Node3D" unique_id=1499403660]
+script = ExtResource("1_4wc82")
+SpawnCoordinates = Array[Vector2]([Vector2(2, 2), Vector2(-15, 0), Vector2(0, 15), Vector2(15, 0)])
+LoopDurationSeconds = 30.0
+
+[node name="LoopManager" parent="." unique_id=2111389824 node_paths=PackedStringArray("_level", "_player") instance=ExtResource("1_b4ub1")]
+_level = NodePath("..")
+_player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=418453552 instance=ExtResource("2_7gtrs")]
+
+[node name="PauseScreen" parent="." unique_id=837245650 instance=ExtResource("3_v4b3g")]
+
+[node name="CanvasLayer" parent="." unique_id=607212544 instance=ExtResource("4_gyjvf")]
+
+[node name="RoomA" type="CSGBox3D" parent="." unique_id=815621161]
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomA" unique_id=1905930176]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("5_v4b3g")
+
+[node name="Exit1" type="CSGBox3D" parent="RoomA" unique_id=1936913846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("5_v4b3g")
+
+[node name="Exit2" type="CSGBox3D" parent="RoomA" unique_id=1128064210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+
+[node name="Exit3" type="CSGBox3D" parent="RoomA" unique_id=200711731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("5_v4b3g")
+
+[node name="Exit4" type="CSGBox3D" parent="RoomA" unique_id=1117051035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+
+[node name="PressurePlate" parent="RoomA" unique_id=2068470818 node_paths=PackedStringArray("Doors") instance=ExtResource("8_xuj6m")]
+Doors = [NodePath("../../RoomB/DoorB"), NodePath("../../RoomC/DoorC"), NodePath("../../RoomD/DoorD"), NodePath("../../RoomE/DoorE")]
+
+[node name="CorridorAB" type="CSGBox3D" parent="." unique_id=313846707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
+use_collision = true
+size = Vector3(5, 3, 3)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="CorridorAB" unique_id=175291752]
+operation = 2
+size = Vector3(5, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+
+[node name="RoomB" type="CSGBox3D" parent="." unique_id=2022985359]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15, 0, 0)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomB" unique_id=1154073102]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("5_v4b3g")
+
+[node name="DoorB" type="CSGBox3D" parent="RoomB" unique_id=1676178803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+script = ExtResource("7_gyjvf")
+
+[node name="CorridorAC" type="CSGBox3D" parent="." unique_id=1504240361]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 7.5)
+use_collision = true
+size = Vector3(5, 3, 3)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="CorridorAC" unique_id=1728548934]
+operation = 2
+size = Vector3(5, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+
+[node name="RoomC" type="CSGBox3D" parent="." unique_id=668715771]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 0, 0, 15)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomC" unique_id=197934764]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("5_v4b3g")
+
+[node name="DoorC" type="CSGBox3D" parent="RoomC" unique_id=495567375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+script = ExtResource("7_gyjvf")
+
+[node name="CorridorAD" type="CSGBox3D" parent="." unique_id=487320157]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -7.5, 0, 0)
+use_collision = true
+size = Vector3(5, 3, 3)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="CorridorAD" unique_id=108160683]
+operation = 2
+size = Vector3(5, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+
+[node name="RoomD" type="CSGBox3D" parent="." unique_id=1974869029]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -15, 0, 0)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomD" unique_id=1059878518]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("5_v4b3g")
+
+[node name="DoorD" type="CSGBox3D" parent="RoomD" unique_id=688813150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 0)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+script = ExtResource("7_gyjvf")
+
+[node name="CorridorAE" type="CSGBox3D" parent="." unique_id=1134861884]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -7.5)
+use_collision = true
+size = Vector3(5, 3, 3)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="CorridorAE" unique_id=594742338]
+operation = 2
+size = Vector3(5, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+
+[node name="RoomE" type="CSGBox3D" parent="." unique_id=2025722471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomE" unique_id=1166332802]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("5_v4b3g")
+
+[node name="Exit" type="CSGBox3D" parent="RoomE" unique_id=1556047533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("5_v4b3g")
+
+[node name="PressurePlate" parent="RoomE" unique_id=1136125020 node_paths=PackedStringArray("Doors") instance=ExtResource("8_xuj6m")]
+Doors = [NodePath("../../RoomF/DoorF")]
+
+[node name="DoorE" type="CSGBox3D" parent="RoomE" unique_id=574285133]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 4.9)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+script = ExtResource("7_gyjvf")
+
+[node name="CorridorEF" type="CSGBox3D" parent="." unique_id=613376495]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -22.5)
+use_collision = true
+size = Vector3(5, 3, 3)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="CorridorEF" unique_id=2110475361]
+operation = 2
+size = Vector3(5, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+
+[node name="RoomF" type="CSGBox3D" parent="." unique_id=1835039470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomF" unique_id=255436868]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("5_v4b3g")
+
+[node name="Exit" type="CSGBox3D" parent="RoomF" unique_id=2136802862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.9)
+operation = 2
+size = Vector3(2.8, 2.8, 0.2)
+material = ExtResource("5_v4b3g")
+
+[node name="PressurePlate" parent="RoomF" unique_id=183298088 node_paths=PackedStringArray("Doors") instance=ExtResource("8_xuj6m")]
+Doors = [NodePath("../../RoomG/DoorG")]
+
+[node name="DoorF" type="CSGBox3D" parent="RoomF" unique_id=1302096229]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 4.9)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+script = ExtResource("7_gyjvf")
+
+[node name="CorridorFG" type="CSGBox3D" parent="." unique_id=1989923129]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0, 0, -37.5)
+use_collision = true
+size = Vector3(5, 3, 3)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="CorridorFG" unique_id=787523522]
+operation = 2
+size = Vector3(5, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+
+[node name="RoomG" type="CSGBox3D" parent="." unique_id=93021672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -45)
+use_collision = true
+size = Vector3(10, 3, 10)
+material = ExtResource("5_v4b3g")
+
+[node name="Hollow" type="CSGBox3D" parent="RoomG" unique_id=828507923]
+operation = 2
+size = Vector3(9.6, 2.8, 9.6)
+material = ExtResource("5_v4b3g")
+
+[node name="Goal" parent="RoomG" unique_id=1171579379 node_paths=PackedStringArray("Overlay") instance=ExtResource("9_25n7a")]
+Overlay = NodePath("../../CanvasLayer")
+
+[node name="DoorG" type="CSGBox3D" parent="RoomG" unique_id=1321713042]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 4.9)
+operation = 2
+size = Vector3(0.2, 2.8, 2.8)
+material = ExtResource("5_v4b3g")
+script = ExtResource("7_gyjvf")
